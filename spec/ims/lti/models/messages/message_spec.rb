@@ -2,8 +2,7 @@ require 'spec_helper'
 
 module IMS::LTI::Models::Messages
   describe Message do
-
-    subject(:message) {Message.new}
+    subject(:message) { Message.new }
 
     describe 'parameters' do
       it "returns params for the message" do
@@ -57,7 +56,6 @@ module IMS::LTI::Models::Messages
         expect(described_class.required_params).to eq [:lti_message_type, :lti_version]
       end
 
-
       it 'returns unknown params' do
         message = described_class.new(foo: 'bar')
         expect(message.unknown_params).to eq({ 'foo' => 'bar' })
@@ -68,8 +66,7 @@ module IMS::LTI::Models::Messages
           add_deprecated_params :foo
         end
 
-        subject(:message) {CustomMesage.new(lti_version: '1', foo: 'bar')}
-
+        subject(:message) { CustomMesage.new(lti_version: '1', foo: 'bar') }
 
         it 'returns all the supported params' do
           expect(message.parameters).to eq({ "lti_version" => "1", "foo" => "bar" })
@@ -78,17 +75,13 @@ module IMS::LTI::Models::Messages
         it 'returns the required params' do
           expect(message.required_params).to eq({ "lti_version" => "1" })
         end
-
       end
-
     end
 
     describe ".descendants" do
-
       it 'returns multiple levels of descendents' do
         expect(described_class.descendants).to include(BasicLTILaunchRequest, ContentItemSelection)
       end
-
     end
 
     it 'sets configured attributes' do
@@ -107,7 +100,6 @@ module IMS::LTI::Models::Messages
     end
 
     describe '#add_custom_params' do
-
       it 'prepends "custom_" to the param' do
         message.add_custom_params('foo' => 'bar')
         params = message.instance_variable_get('@custom_params')
@@ -120,7 +112,6 @@ module IMS::LTI::Models::Messages
         params = message.instance_variable_get('@custom_params')
         expect(params.keys.first).to eq 'custom_foo'
       end
-
     end
 
     describe '#get_custom_params' do
@@ -203,7 +194,6 @@ module IMS::LTI::Models::Messages
     end
 
     describe "#generate" do
-
       it 'generates a BasicLTILaunchRequest message' do
         message = described_class.generate({ 'lti_message_type' => BasicLTILaunchRequest::MESSAGE_TYPE })
         expect(message).to be_a BasicLTILaunchRequest
@@ -230,17 +220,17 @@ module IMS::LTI::Models::Messages
       end
 
       context "jwt" do
-        let(:originating_domain) {'example.com'}
-        let(:private_key) {'shhhh'}
-        let(:consumer_key) {'42'}
-        let(:launch_url) {'http://example.com/launch'}
+        let(:originating_domain) { 'example.com' }
+        let(:private_key) { 'shhhh' }
+        let(:consumer_key) { '42' }
+        let(:launch_url) { 'http://example.com/launch' }
 
-        let(:orig_message)  do
+        let(:orig_message) do
           m = BasicLTILaunchRequest.new(consumer_key: consumer_key)
           m.launch_url = launch_url
           m
         end
-        let(:jwt_params) {orig_message.jwt_params(private_key: private_key, originating_domain: originating_domain)}
+        let(:jwt_params) { orig_message.jwt_params(private_key: private_key, originating_domain: originating_domain) }
 
         it 'generates the correct message' do
           message = Message.generate(jwt_params)
@@ -277,16 +267,15 @@ module IMS::LTI::Models::Messages
           message = Message.generate(jwt_params)
           expect(message.jwt).to eq jwt_params['jwt']
         end
-
       end
     end
 
     context("jwt") do
-      let(:private_key) {'secret'}
-      let(:launch_url) {'http://www.example.com'}
-      let(:originating_domain) {'instructure.com'}
-      let(:consumer_key) {'key'}
-      subject(:message) {Message.new(consumer_key: consumer_key)}
+      let(:private_key) { 'secret' }
+      let(:launch_url) { 'http://www.example.com' }
+      let(:originating_domain) { 'instructure.com' }
+      let(:consumer_key) { 'key' }
+      subject(:message) { Message.new(consumer_key: consumer_key) }
 
       describe "#jwt_params" do
         it "returns a hash with a jwt assigned to the jwt key" do
@@ -347,7 +336,7 @@ module IMS::LTI::Models::Messages
         end
 
         context "ims claims" do
-          let(:user_id) {"user_id"}
+          let(:user_id) { "user_id" }
           it 'sets ims claims' do
             roles = ["Instructor", "Student"]
             message = Message.new(roles: roles)
@@ -356,50 +345,49 @@ module IMS::LTI::Models::Messages
             jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
             json = JSON::JWT.decode(jwt, private_key)[:"org.imsglobal.lti.message"]
             expect(json).to eq (
-                                 {
-                                   "roles" => roles,
-                                   "custom" => {
-                                     "user_id" => message.custom_user_id
-                                   },
-                                   "ext" => {
-                                     "life_universe_everything" => message.ext_life_universe_everything
-                                   }
-                                 }
-                               )
+              {
+                "roles" => roles,
+                "custom" => {
+                  "user_id" => message.custom_user_id
+                },
+                "ext" => {
+                  "life_universe_everything" => message.ext_life_universe_everything
+                }
+              }
+            )
           end
         end
       end
-
     end
 
     describe '.convert_param_values_to_crlf_endings' do
       it "converts newlines in strings" do
         expect(described_class.convert_param_values_to_crlf_endings(
-          foo: "abc\ndef\n\nghi",
-          bar: "def",
-          waz: "x\ny\n"
-        )).to eq(
-          foo: "abc\r\ndef\r\n\r\nghi",
-          bar: "def",
-          waz: "x\r\ny\r\n"
-        )
+                 foo: "abc\ndef\n\nghi",
+                 bar: "def",
+                 waz: "x\ny\n"
+               )).to eq(
+                 foo: "abc\r\ndef\r\n\r\nghi",
+                 bar: "def",
+                 waz: "x\r\ny\r\n"
+               )
       end
 
       it "passes CRLF endings thru without change" do
-        hash = {waz: "x\r\n\r\ny\r\n"}
+        hash = { waz: "x\r\n\r\ny\r\n" }
         expect(described_class.convert_param_values_to_crlf_endings(hash)).to eq(hash)
       end
 
       it "converts mixed CR/LF/CRLF to all consistent CRLF" do
         expect(described_class.convert_param_values_to_crlf_endings(
-          foo: "abc\r\r\n\rdef\n\nghi",
-        )).to eq(
-          foo: "abc\r\n\r\n\r\ndef\r\n\r\nghi",
-        )
+                 foo: "abc\r\r\n\rdef\n\nghi",
+               )).to eq(
+                 foo: "abc\r\n\r\n\r\ndef\r\n\r\nghi",
+               )
       end
 
       it "ignores non-strings" do
-        hash = {waz: "x", foo: 123}
+        hash = { waz: "x", foo: 123 }
         expect(described_class.convert_param_values_to_crlf_endings(hash)).to eq(hash)
       end
     end

@@ -1,7 +1,6 @@
 require "spec_helper"
 
 module IMS::LTI::Services
-
   RSpec::Matchers.define :an_assertion_containing do |x|
     match do |actual|
       jwt = JSON::JWT.decode(actual[:assertion], :skip_verification)
@@ -10,7 +9,6 @@ module IMS::LTI::Services
   end
 
   describe AuthenticationService do
-
     let(:aud) { 'http://tc.example.com/authorization' }
     let(:sub) { 'consumer_key' }
     let(:secret) { 'consumer_secret' }
@@ -57,7 +55,7 @@ module IMS::LTI::Services
         auth_service.additional_claims[:code] = code
         auth_service.connection = faraday
         expect(faraday).to receive(:post)
-                             .with(aud, an_assertion_containing({code: code})).and_call_original
+          .with(aud, an_assertion_containing({ code: code })).and_call_original
         auth_service.access_token
       end
 
@@ -70,8 +68,8 @@ module IMS::LTI::Services
 
         it 'raises an exception if the response is invalid' do
           expect { auth_service.access_token }.to raise_error(
-                                                    IMS::LTI::Errors::AuthenticationFailedError
-                                                  )
+            IMS::LTI::Errors::AuthenticationFailedError
+          )
         end
 
         it 'includes the response object in the AuthenticationFailedError' do
@@ -89,23 +87,21 @@ module IMS::LTI::Services
       end
 
       describe '#grant_type' do
-
         it 'lets you set a custom grant_type' do
           grant_type = 'custom_grant_type'
-          auth_service.grant_type =grant_type
+          auth_service.grant_type = grant_type
           expect(faraday).to receive(:post).with(aud, hash_including(grant_type: grant_type)).and_call_original
           auth_service.access_token
         end
 
         it 'uses "urn:ietf:params:oauth:grant-type:jwt-bearer" as the default grant_type' do
-          expect(faraday).to receive(:post).with(aud, hash_including(grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer")).and_call_original
+          expect(faraday).to receive(:post).with(aud,
+                                                 hash_including(grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer")).and_call_original
           auth_service.access_token
         end
-
       end
 
       describe '#expiration' do
-
         it 'returns the expiration time' do
           Timecop.freeze do
             expect(auth_service.expiration).to eq(Time.now + expires_in)
@@ -114,14 +110,12 @@ module IMS::LTI::Services
       end
 
       describe "#invalidate!" do
-
         it 'removes the access token' do
           expect(faraday).to receive(:post).twice.and_call_original
           auth_service.access_token
           auth_service.invalidate!
           auth_service.access_token
         end
-
       end
 
       describe "#additional_params" do
@@ -144,9 +138,7 @@ module IMS::LTI::Services
         it 'returns false if it is not expired' do
           expect(auth_service.expired?).to be false
         end
-
       end
-
     end
   end
 end

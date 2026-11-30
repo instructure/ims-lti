@@ -2,7 +2,6 @@ require 'spec_helper'
 
 module IMS::LTI::Models::Messages
   describe RegistrationRequest do
-
     it "inherits parameters from $Message" do
       subject.user_id = '123'
       expect(subject.user_id).to eq '123'
@@ -14,12 +13,22 @@ module IMS::LTI::Models::Messages
     end
 
     it 'returns required param names' do
-      expect(described_class.required_params).to eq [:lti_message_type, :lti_version, :reg_key, :reg_password, :tc_profile_url, :launch_presentation_return_url,
-                                                     :tool_proxy_guid, :tool_proxy_url]
+      expect(described_class.required_params).to eq [:lti_message_type,
+                                                     :lti_version,
+                                                     :reg_key,
+                                                     :reg_password,
+                                                     :tc_profile_url,
+                                                     :launch_presentation_return_url,
+                                                     :tool_proxy_guid,
+                                                     :tool_proxy_url]
     end
 
     it 'returns recommended param names' do
-      expect(described_class.recommended_params).to eq [:user_id, :roles, :launch_presentation_document_target, :launch_presentation_width, :launch_presentation_height]
+      expect(described_class.recommended_params).to eq [:user_id,
+                                                        :roles,
+                                                        :launch_presentation_document_target,
+                                                        :launch_presentation_width,
+                                                        :launch_presentation_height]
     end
 
     it 'returns optional param names' do
@@ -49,7 +58,5 @@ module IMS::LTI::Models::Messages
         expect(subject.generate_key_and_password).to eq 2.times.map { 'random_uuid' }
       end
     end
-
-
   end
 end

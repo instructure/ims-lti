@@ -5,6 +5,5 @@ module IMS::LTI::Models
     def digest_algorithms
       [*@digest_algorithm]
     end
-
   end
 end

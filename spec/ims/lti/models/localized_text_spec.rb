@@ -1,9 +1,7 @@
 require 'spec_helper'
 
-
 module IMS::LTI::Models
   describe LocalizedText do
-
     it 'serializes to json' do
       subject.default_value = 'default value'
       subject.key = 'key'
@@ -24,6 +22,5 @@ module IMS::LTI::Models
       expect(name.default_value).to eq 'default name'
       expect(name.key).to eq 'default.key'
     end
-
   end
 end

@@ -1,9 +1,7 @@
 require 'spec_helper'
 module IMS::LTI::Models
   describe ToolProfile do
-
     describe '#base_message_url' do
-
       it 'returns the default_message_url' do
         choice1 = double('base_choice', default_message_url: '')
         choice2 = double('base_choice', default_message_url: 'http://base-url.com')
@@ -22,9 +20,6 @@ module IMS::LTI::Models
       it 'pluralizes security_profile' do
         expect(subject.security_profiles).to eq []
       end
-
     end
-
-
   end
 end

@@ -20,15 +20,25 @@ module IMS::LTI::Services
   class ToolConfig
     attr_reader :custom_params, :extensions
 
-    attr_accessor :title, :description, :launch_url, :secure_launch_url,
-                  :icon, :secure_icon, :cartridge_bundle, :cartridge_icon,
-                  :vendor_code, :vendor_name, :vendor_description, :vendor_url,
-                  :vendor_contact_email, :vendor_contact_name
+    attr_accessor :title,
+                  :description,
+                  :launch_url,
+                  :secure_launch_url,
+                  :icon,
+                  :secure_icon,
+                  :cartridge_bundle,
+                  :cartridge_icon,
+                  :vendor_code,
+                  :vendor_name,
+                  :vendor_description,
+                  :vendor_url,
+                  :vendor_contact_email,
+                  :vendor_contact_name
 
     # Create a new ToolConfig with the given options
     #
     # @param opts [Hash] The initial options for the ToolConfig
-    def initialize(opts={})
+    def initialize(opts = {})
       @custom_params = opts.delete("custom_params") || {}
       @extensions = opts.delete("extensions") || {}
 
@@ -61,6 +71,7 @@ module IMS::LTI::Services
     # @param ext_params [Hash] The parameters, this is allowed to be two-levels deep
     def set_ext_params(ext_key, ext_params)
       raise ArgumentError unless ext_params.is_a?(Hash)
+
       @extensions[ext_key] = ext_params
     end
 
@@ -137,9 +148,7 @@ module IMS::LTI::Services
                                       "xmlns:lticm" => 'http://www.imsglobal.org/xsd/imslticm_v1p0',
                                       "xmlns:lticp" => 'http://www.imsglobal.org/xsd/imslticp_v1p0',
                                       "xmlns:xsi" => "http://www.w3.org/2001/XMLSchema-instance",
-                                      "xsi:schemaLocation" => "http://www.imsglobal.org/xsd/imslticc_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticc_v1p0.xsd http://www.imsglobal.org/xsd/imsbasiclti_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imsbasiclti_v1p0p1.xsd http://www.imsglobal.org/xsd/imslticm_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticm_v1p0.xsd http://www.imsglobal.org/xsd/imslticp_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticp_v1p0.xsd"
-      ) do |blti_node|
-
+                                      "xsi:schemaLocation" => "http://www.imsglobal.org/xsd/imslticc_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticc_v1p0.xsd http://www.imsglobal.org/xsd/imsbasiclti_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imsbasiclti_v1p0p1.xsd http://www.imsglobal.org/xsd/imslticm_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticm_v1p0.xsd http://www.imsglobal.org/xsd/imslticp_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticp_v1p0.xsd") do |blti_node|
         %w{title description launch_url secure_launch_url icon secure_icon}.each do |key|
           blti_node.blti key.to_sym, self.send(key) if self.send(key)
         end
@@ -191,7 +200,6 @@ module IMS::LTI::Services
 
         blti_node.cartridge_bundle(:identifierref => @cartridge_bundle) if @cartridge_bundle
         blti_node.cartridge_icon(:identifierref => @cartridge_icon) if @cartridge_icon
-
       end
     end
 
@@ -218,6 +226,5 @@ module IMS::LTI::Services
         hash[prop.attributes['name']] = prop.text
       end
     end
-
   end
 end

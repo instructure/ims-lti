@@ -9,11 +9,11 @@ module IMS::LTI::Models::MembershipService
 
     let(:page) do
       Page.new({
-        id: 1,
-        differences: 'url',
-        page_of: serializable,
-        next_page: 'url'
-      })
+                 id: 1,
+                 differences: 'url',
+                 page_of: serializable,
+                 next_page: 'url'
+               })
     end
 
     let(:serializable) do

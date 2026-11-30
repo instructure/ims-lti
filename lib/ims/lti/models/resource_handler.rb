@@ -17,6 +17,5 @@ module IMS::LTI::Models
     def messages
       [*message]
     end
-
   end
 end

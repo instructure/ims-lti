@@ -8,7 +8,7 @@ module IMS::LTI::Models::MembershipService
     end
 
     let(:agent) do
-      agent = Agent.new({id: 1})
+      agent = Agent.new({ id: 1 })
     end
 
     describe '#initialize' do

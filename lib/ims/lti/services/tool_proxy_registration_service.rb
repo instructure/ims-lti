@@ -17,7 +17,9 @@ module IMS::LTI::Services
     end
 
     def register_tool_proxy(tool_proxy, reregistration_confirm_url = nil, shared_secret = nil)
-      service = tool_consumer_profile.services_offered.find { |s| s.formats.include?('application/vnd.ims.lti.v2.toolproxy+json') && s.actions.include?('POST') }
+      service = tool_consumer_profile.services_offered.find { |s|
+        s.formats.include?('application/vnd.ims.lti.v2.toolproxy+json') && s.actions.include?('POST')
+      }
 
       SimpleOAuth::Header::ATTRIBUTE_KEYS << :body_hash unless SimpleOAuth::Header::ATTRIBUTE_KEYS.include? :body_hash
       tool_proxy_json = tool_proxy.to_json
@@ -32,7 +34,8 @@ module IMS::LTI::Services
       end
 
       conn = Faraday.new do |conn|
-        conn.request :oauth, {:consumer_key => consumer_key, :consumer_secret => consumer_secret, :body_hash => body_hash}
+        conn.request :oauth,
+                     { :consumer_key => consumer_key, :consumer_secret => consumer_secret, :body_hash => body_hash }
         conn.adapter :net_http
       end
 
@@ -50,7 +53,6 @@ module IMS::LTI::Services
       end
     end
 
-
     def remove_invalid_capabilities!(message_handler)
       {
         invalid_capabilities: remove_capabilites!(message_handler),
@@ -62,7 +64,9 @@ module IMS::LTI::Services
 
     def remove_params!(message_handler)
       orig_parameters = message_handler.parameter || []
-      parameters = orig_parameters.select {|p| p.fixed? || tool_consumer_profile.capability_offered.include?(p.variable)}
+      parameters = orig_parameters.select { |p|
+        p.fixed? || tool_consumer_profile.capability_offered.include?(p.variable)
+      }
       message_handler.parameter = parameters
       orig_parameters - parameters
     end
@@ -78,7 +82,5 @@ module IMS::LTI::Services
     def reregistration?
       @registration_request.is_a?(IMS::LTI::Models::Messages::ToolProxyUpdateRequest)
     end
-
-
   end
 end

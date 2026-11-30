@@ -3,9 +3,9 @@ require "spec_helper"
 module IMS::LTI::Services
   describe MessageAuthenticator do
     let(:launch_url) { 'http://www.example.com' }
-    let(:params) { {user_id: '123', lti_message_type: IMS::LTI::Models::Messages::BasicLTILaunchRequest::MESSAGE_TYPE} }
+    let(:params) { { user_id: '123', lti_message_type: IMS::LTI::Models::Messages::BasicLTILaunchRequest::MESSAGE_TYPE } }
     let(:oauth_consumer_key) { 'key' }
-    let (:secret) { "secret"}
+    let (:secret) { "secret" }
     let (:signed_params) do
       header = SimpleOAuth::Header.new(
         :post,
@@ -16,7 +16,7 @@ module IMS::LTI::Services
       )
       header.signed_attributes.merge(params)
     end
-    subject{ MessageAuthenticator.new(launch_url, signed_params, secret)}
+    subject { MessageAuthenticator.new(launch_url, signed_params, secret) }
 
     describe '#valid' do
       it "returns true for a valid signature" do
@@ -48,14 +48,14 @@ module IMS::LTI::Services
       end
 
       context 'jwt' do
-        let(:originating_domain) {'example.com'}
-        let(:consumer_key) {'42'}
-        let(:orig_message)  do
+        let(:originating_domain) { 'example.com' }
+        let(:consumer_key) { '42' }
+        let(:orig_message) do
           m = IMS::LTI::Models::Messages::BasicLTILaunchRequest.new(consumer_key: consumer_key)
           m.launch_url = launch_url
           m
         end
-        let(:jwt_params) {orig_message.jwt_params(private_key: secret, originating_domain: originating_domain)}
+        let(:jwt_params) { orig_message.jwt_params(private_key: secret, originating_domain: originating_domain) }
 
         it 'validates a jwt message' do
           authenticator = MessageAuthenticator.new(launch_url, jwt_params, secret)
@@ -76,10 +76,7 @@ module IMS::LTI::Services
           authenticator = MessageAuthenticator.new("#{launch_url}#fragment", jwt_params, secret)
           expect(authenticator.valid_signature?).to eq true
         end
-
-
       end
-
     end
 
     describe '#message' do
@@ -108,8 +105,6 @@ module IMS::LTI::Services
       it 'returns signed params' do
         expect(subject.signed_params).to have_key(:oauth_signature)
       end
-
     end
-
   end
 end

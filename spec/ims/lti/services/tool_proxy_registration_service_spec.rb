@@ -4,9 +4,11 @@ module IMS::LTI::Services
   describe ToolProxyRegistrationService do
     let(:reg_key) { 'reg_key' }
     let(:reg_password) { 'reg_password' }
-    let(:registration_request) { IMS::LTI::Models::Messages::RegistrationRequest.new(
+    let(:registration_request) {
+      IMS::LTI::Models::Messages::RegistrationRequest.new(
         tc_profile_url: '/profile/url', reg_key: reg_key, reg_password: reg_password
-    ) }
+      )
+    }
     let(:faraday) { double }
     subject { ToolProxyRegistrationService.new(registration_request) }
 
@@ -42,8 +44,8 @@ module IMS::LTI::Services
       let(:response) { double }
       before(:each) do
         service_offered = IMS::LTI::Models::RestService.new(
-            format: 'application/vnd.ims.lti.v2.toolproxy+json',
-            action: 'POST'
+          format: 'application/vnd.ims.lti.v2.toolproxy+json',
+          action: 'POST'
         )
         tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered: service_offered)
         allow(subject).to receive(:tool_consumer_profile) { tcp }
@@ -101,7 +103,9 @@ module IMS::LTI::Services
           begin
             connection = spy
             arg.call connection
-            expect(connection).to have_received(:request).with(:oauth, hash_including(consumer_key: reg_key, consumer_secret: reg_password))
+            expect(connection).to have_received(:request).with(:oauth,
+                                                               hash_including(consumer_key: reg_key,
+                                                                              consumer_secret: reg_password))
             faraday
           end
         end
@@ -117,8 +121,8 @@ module IMS::LTI::Services
         let(:confirmation_url) { 'http://example.com/tool_proxy/123?correlation_id=3' }
         before(:each) do
           service_offered = IMS::LTI::Models::RestService.new(
-              format: 'application/vnd.ims.lti.v2.toolproxy+json',
-              action: 'POST'
+            format: 'application/vnd.ims.lti.v2.toolproxy+json',
+            action: 'POST'
           )
           tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered: service_offered)
           allow(subject).to receive(:tool_consumer_profile) { tcp }
@@ -135,7 +139,6 @@ module IMS::LTI::Services
           expect(tool_proxy.tool_proxy_guid).to eq 'a_guid'
           expect(new_tp.id).to eq 'some/json-ld/id'
           expect(new_tp.tool_proxy_guid).to eq 'another_guid'
-
         end
 
         it 'sets the reregistration_confirm_url in the header if provided' do
@@ -160,22 +163,21 @@ module IMS::LTI::Services
             begin
               connection = spy
               arg.call connection
-              expect(connection).to have_received(:request).with(:oauth, hash_including(consumer_key: tool_proxy_guid, consumer_secret: shared_secret))
+              expect(connection).to have_received(:request).with(:oauth,
+                                                                 hash_including(consumer_key: tool_proxy_guid,
+                                                                                consumer_secret: shared_secret))
               faraday
             end
           end
-          response = double('response', status: 200, body: {tool_proxy_guid: tool_proxy_guid}.to_json)
+          response = double('response', status: 200, body: { tool_proxy_guid: tool_proxy_guid }.to_json)
           allow(faraday).to receive(:post) { response }
           tool_proxy = IMS::LTI::Models::ToolProxy.new(id: 'some/json-ld/id', tool_proxy_guid: tool_proxy_guid)
           subject.register_tool_proxy(tool_proxy, confirmation_url, shared_secret)
         end
-
       end
-
     end
 
     describe '#remove_invalid_capabilities!' do
-
       let(:message_handler) { IMS::LTI::Models::MessageHandler.new }
 
       before :each do
@@ -207,7 +209,6 @@ module IMS::LTI::Services
         expect(result[:invalid_parameters]).to eq [p2]
         expect(message_handler.parameter).to eq [p1]
       end
-
     end
   end
 end

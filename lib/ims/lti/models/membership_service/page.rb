@@ -4,7 +4,7 @@ module IMS::LTI::Models::MembershipService
 
     attr_reader :id, :type, :context, :differences, :page_of, :next_page
 
-    def initialize(opts={})
+    def initialize(opts = {})
       @id = opts[:id]
       @type = 'Page'
       @context = 'http://purl.imsglobal.org/ctx/lis/v2/MembershipContainer'

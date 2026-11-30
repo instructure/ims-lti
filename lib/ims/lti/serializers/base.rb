@@ -8,7 +8,7 @@ module IMS::LTI::Serializers
         @serializable_lists = Set.new
       end
 
-      def add_filter(name, opts={})
+      def add_filter(name, opts = {})
         @optionals.add(name) if opts[:optional]
         @keys[name] = opts[:key] if opts[:key]
         @serializables.add(name) if opts[:serializable]
@@ -32,6 +32,7 @@ module IMS::LTI::Serializers
       end
 
       private
+
       def optionals(hash)
         hash.reject { |k, v| @optionals.include?(k) && v.nil? }
       end
@@ -45,6 +46,7 @@ module IMS::LTI::Serializers
 
       def serialize_serializable(serializable)
         return if serializable.nil?
+
         serializable.as_json
       end
 
@@ -57,6 +59,7 @@ module IMS::LTI::Serializers
 
       def serialize_serializable_list(list)
         return if list.nil?
+
         list.map(&:as_json)
       end
 
@@ -77,7 +80,7 @@ module IMS::LTI::Serializers
       subclass.instance_variable_set(:@attributes, Set.new)
     end
 
-    def self.set_attribute(name, opts={})
+    def self.set_attribute(name, opts = {})
       @attributes.add(name)
       @filter.add_filter(name, opts)
     end
@@ -86,13 +89,13 @@ module IMS::LTI::Serializers
       names.each { |name| set_attribute(name) }
     end
 
-    def self.has_serializable(name, opts={})
+    def self.has_serializable(name, opts = {})
       opts[:serializable] = true
       opts[:list_of_serializables] = false
       set_attribute(name, opts)
     end
 
-    def self.has_list_of_serializables(name, opts={})
+    def self.has_list_of_serializables(name, opts = {})
       opts[:list_of_serializables] = true
       opts[:serializable] = false
       set_attribute(name, opts)

@@ -1,10 +1,8 @@
 module IMS::LTI::Models::Messages
   class Message
-
     attr_reader :message_authenticator
 
     class << self
-
       def required_params
         supers_params('@required_params') | (@required_params || [])
       end
@@ -77,10 +75,10 @@ module IMS::LTI::Models::Messages
         if name == "IMS::LTI::Models::Messages::Message"
           []
         else
-          (superclass.instance_variable_get(instance_variable) || []) | superclass.send(:supers_params, instance_variable)
+          (superclass.instance_variable_get(instance_variable) || []) | superclass.send(:supers_params,
+                                                                                        instance_variable)
         end
       end
-
     end
 
     MESSAGE_TYPE = "".freeze
@@ -91,8 +89,15 @@ module IMS::LTI::Models::Messages
     EXTENSION_PREFIX = 'ext_'
     CUSTOM_PREFIX = 'custom_'
 
-    OAUTH_KEYS = :oauth_callback, :oauth_consumer_key, :oauth_nonce, :oauth_signature, :oauth_signature_method,
-      :oauth_timestamp, :oauth_token, :oauth_verifier, :oauth_version
+    OAUTH_KEYS = :oauth_callback,
+                 :oauth_consumer_key,
+                 :oauth_nonce,
+                 :oauth_signature,
+                 :oauth_signature_method,
+                 :oauth_timestamp,
+                 :oauth_token,
+                 :oauth_verifier,
+                 :oauth_version
 
     attr_accessor :launch_url, :jwt, *OAUTH_KEYS
     attr_reader :unknown_params, :custom_params, :ext_params
@@ -101,7 +106,7 @@ module IMS::LTI::Models::Messages
 
     def self.generate(launch_params)
       params = launch_params.key?('jwt') ? parse_jwt(jwt: launch_params['jwt']) : launch_params
-      klass = self.descendants.select {|d| d::MESSAGE_TYPE == params['lti_message_type']}.first
+      klass = self.descendants.select { |d| d::MESSAGE_TYPE == params['lti_message_type'] }.first
       message = klass ? klass.new(params) : Message.new(params)
       message.jwt = launch_params['jwt'] if launch_params.key?('jwt')
       message
@@ -111,15 +116,14 @@ module IMS::LTI::Models::Messages
       decoded_jwt = JSON::JWT.decode(jwt, :skip_verification)
       params = decoded_jwt['org.imsglobal.lti.message'] || {}
       custom = params.delete(:custom)
-      custom.each {|k,v| params["custom_#{k}"] = v }
+      custom.each { |k, v| params["custom_#{k}"] = v }
       params['consumer_key'] = decoded_jwt[:sub]
       ext = params.delete(:ext)
-      ext.each {|k,v| params["ext_#{k}"] = v }
+      ext.each { |k, v| params["ext_#{k}"] = v }
       params
     end
 
     def initialize(attrs = {}, custom_params = {}, ext_params = {})
-
       @custom_params = custom_params
       @ext_params = ext_params
       @unknown_params = {}
@@ -141,15 +145,17 @@ module IMS::LTI::Models::Messages
     end
 
     def add_custom_params(params)
-      params.each {|k, v| k.to_s.start_with?('custom_') ? @custom_params[k.to_s] = v : @custom_params["custom_#{k.to_s}"] = v}
+      params.each { |k, v|
+        k.to_s.start_with?('custom_') ? @custom_params[k.to_s] = v : @custom_params["custom_#{k.to_s}"] = v
+      }
     end
 
     def get_custom_params
-      @custom_params.inject({}) {|hash, (k, v)| hash[k.gsub(/\Acustom_/, '')] = v; hash}
+      @custom_params.inject({}) { |hash, (k, v)| hash[k.gsub(/\Acustom_/, '')] = v; hash }
     end
 
     def get_ext_params
-      @ext_params.inject({}) {|hash, (k, v)| hash[k.gsub(/\Aext_/, '')] = v; hash}
+      @ext_params.inject({}) { |hash, (k, v)| hash[k.gsub(/\Aext_/, '')] = v; hash }
     end
 
     def post_params
@@ -234,6 +240,5 @@ module IMS::LTI::Models::Messages
         h
       end
     end
-
   end
 end

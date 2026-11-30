@@ -7,6 +7,5 @@ module IMS::LTI::Models
       @key = key
       super()
     end
-
   end
 end

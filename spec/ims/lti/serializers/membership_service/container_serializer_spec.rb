@@ -28,4 +28,3 @@ module IMS::LTI::Serializers::MembershipService
     end
   end
 end
-

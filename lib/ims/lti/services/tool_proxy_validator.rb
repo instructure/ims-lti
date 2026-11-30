@@ -1,6 +1,5 @@
 module IMS::LTI::Services
   class ToolProxyValidator
-
     attr_reader :tool_proxy
 
     def initialize(tool_proxy)
@@ -21,6 +20,7 @@ module IMS::LTI::Services
       if tool_proxy.tool_consumer_profile != tcp.id
         raise IMS::LTI::Errors::InvalidToolConsumerProfile, "Tool Consumer Profile @id doesn't match the Tool Proxy"
       end
+
       @tool_consumer_profile = tcp
     end
 
@@ -55,11 +55,12 @@ module IMS::LTI::Services
     def invalid_message_handlers
       ret_val = {}
       tool_profile = tool_proxy.tool_profile
-      #singleton_message_handlers = tool_profile.messages
+      # singleton_message_handlers = tool_profile.messages
       invalid_rhs = validate_resource_handlers(tool_profile.resource_handlers)
       ret_val[:resource_handlers] = invalid_rhs unless invalid_rhs.empty?
       invalid_singleton_message_handlers = validate_singleton_message_handlers(tool_profile.messages)
-      ret_val[:singleton_message_handlers] = invalid_singleton_message_handlers unless invalid_singleton_message_handlers.empty?
+      ret_val[:singleton_message_handlers] =
+        invalid_singleton_message_handlers unless invalid_singleton_message_handlers.empty?
       ret_val
     end
 
@@ -120,7 +121,7 @@ module IMS::LTI::Services
 
     def normalize_strings(string, *strings)
       strings.push(string)
-      normalized = strings.map {|s| s.upcase.strip}
+      normalized = strings.map { |s| s.upcase.strip }
       normalized
     end
 
@@ -177,6 +178,5 @@ module IMS::LTI::Services
       hash[:invalid_message_types] = invalid_message_types unless invalid_message_types.empty?
       hash
     end
-
   end
 end

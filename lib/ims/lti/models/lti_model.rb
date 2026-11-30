@@ -25,7 +25,8 @@ module IMS::LTI::Models
       keys = @serialization_options.keys + options.keys
       keys.each do |k|
         @serialization_options[k] ||= {}
-        options.has_key?(k) ? @serialization_options[k][attribute] = options[k] : @serialization_options[k].delete(attribute)
+        options.has_key?(k) ? @serialization_options[k][attribute] =
+                                options[k] : @serialization_options[k].delete(attribute)
       end
       unless self.attributes.include? attribute
         self.attributes += [attribute]
@@ -107,7 +108,7 @@ module IMS::LTI::Models
     end
 
     def method_missing(meth, *args, &block)
-      proc = ->(attr, hash) {meth =~ /=$/ ? hash[attr] = args[0] : hash[attr] }
+      proc = ->(attr, hash) { meth =~ /=$/ ? hash[attr] = args[0] : hash[attr] }
       if (match = /^ext_([^=$]*)/.match(meth))
         proc.call(match.to_s.to_sym, @ext_attributes)
       elsif (match = /([^=$]*)/.match(meth))
@@ -123,7 +124,7 @@ module IMS::LTI::Models
       change_json_keys_to_attrs!(hash)
       hash.merge! from_json_conversions(hash)
       deserialize_json_relations!(hash)
-      self.attributes=(hash)
+      self.attributes = (hash)
       self
     end
 
@@ -147,7 +148,10 @@ module IMS::LTI::Models
       if attrs = serialization_attrs_for(:json_key)
         conversion_attrs = serialization_attrs_for(:json_converter)
         relation_attrs = serialization_attrs_for(:relation)
-        attrs.each { |attr| result[json_key(attr)] = attributes[attr.to_s] unless (conversion_attrs | relation_attrs).include?(attr) || attributes[attr.to_s].nil? }
+        attrs.each { |attr|
+          result[json_key(attr)] =
+            attributes[attr.to_s] unless (conversion_attrs | relation_attrs).include?(attr) || attributes[attr.to_s].nil?
+        }
       end
       result
     end
@@ -222,6 +226,5 @@ module IMS::LTI::Models
       constant.split('::').each { |c| obj = obj.const_get(c) }
       obj
     end
-
   end
 end

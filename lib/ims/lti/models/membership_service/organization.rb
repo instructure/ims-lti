@@ -4,7 +4,7 @@ module IMS::LTI::Models::MembershipService
 
     attr_reader :id, :membership, :name, :type
 
-    def initialize(opts={})
+    def initialize(opts = {})
       @id = opts[:id]
       @membership = opts[:membership]
       @name = opts[:name]

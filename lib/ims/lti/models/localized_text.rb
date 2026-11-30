@@ -7,6 +7,5 @@ module IMS::LTI::Models
       @default_value = default_value
       @key = key
     end
-
   end
 end

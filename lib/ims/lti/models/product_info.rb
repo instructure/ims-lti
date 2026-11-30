@@ -21,6 +21,5 @@ module IMS::LTI::Models
     def default_name
       product_name && product_name.default_value
     end
-
   end
 end

@@ -46,7 +46,5 @@ module IMS::LTI::Serializers::MembershipService
       }
       expect(OrganizationSerializer.options_for_attribute(:membership)).to eq expected_options
     end
-
   end
 end
-

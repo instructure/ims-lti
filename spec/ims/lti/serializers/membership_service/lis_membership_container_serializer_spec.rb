@@ -58,7 +58,5 @@ module IMS::LTI::Serializers::MembershipService
       expect(LISMembershipContainerSerializer.options_for_attribute(:membership_subject))
         .to eq expected_options
     end
-
   end
 end
-

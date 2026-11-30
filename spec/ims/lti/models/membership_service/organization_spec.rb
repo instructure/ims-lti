@@ -9,10 +9,10 @@ module IMS::LTI::Models::MembershipService
 
     let(:org) do
       Organization.new({
-        id: 1,
-        membership: list_of_serializables,
-        name: 'My Organization'
-      })
+                         id: 1,
+                         membership: list_of_serializables,
+                         name: 'My Organization'
+                       })
     end
 
     let(:list_of_serializables) do

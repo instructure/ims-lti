@@ -9,11 +9,11 @@ module IMS::LTI::Models::MembershipService
 
     let(:membership) do
       membership = Membership.new({
-        id: 1,
-        status: 2,
-        member: serializable,
-        role: 4
-      })
+                                    id: 1,
+                                    status: 2,
+                                    member: serializable,
+                                    role: 4
+                                  })
     end
 
     let(:serializable) do

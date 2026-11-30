@@ -66,7 +66,5 @@ module IMS::LTI::Serializers::MembershipService
       }
       expect(PageSerializer.options_for_attribute(:page_of)).to eq expected_options
     end
-
   end
 end
-

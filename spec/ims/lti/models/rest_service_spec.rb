@@ -2,7 +2,7 @@ require 'spec_helper'
 
 module IMS::LTI::Models
   describe RestService do
-    subject{RestService.new(endpoint: 'http://example.com/endpoint', format: "my_format", action: "POST", id: 'example.com:unique_id')}
+    subject { RestService.new(endpoint: 'http://example.com/endpoint', format: "my_format", action: "POST", id: 'example.com:unique_id') }
 
     it 'converts to a RestServiceProfile' do
       profile = subject.profile

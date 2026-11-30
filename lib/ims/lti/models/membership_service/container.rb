@@ -4,7 +4,7 @@ module IMS::LTI::Models::MembershipService
 
     attr_reader :membership_predicate, :membership_subject
 
-    def initialize(opts={})
+    def initialize(opts = {})
       @membership_subject = opts[:membership_subject]
     end
   end

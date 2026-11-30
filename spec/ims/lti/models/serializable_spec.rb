@@ -3,9 +3,10 @@ require 'spec_helper'
 module IMS::LTI::Models
   class Foo
     include IMS::LTI::Models::Serializable
+
     attr :field1
 
-    def initialize(opts={})
+    def initialize(opts = {})
       @field1 = opts[:field1] || 1
     end
   end

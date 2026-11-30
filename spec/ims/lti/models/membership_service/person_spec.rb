@@ -9,12 +9,12 @@ module IMS::LTI::Models::MembershipService
 
     let(:person) do
       Person.new({
-        id: 1,
-        name: 'Test',
-        family_name: 'Case',
-        img: 'url',
-        given_name: 'Test'
-      })
+                   id: 1,
+                   name: 'Test',
+                   family_name: 'Case',
+                   img: 'url',
+                   given_name: 'Test'
+                 })
     end
 
     describe '#initialize' do

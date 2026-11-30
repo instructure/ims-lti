@@ -3,7 +3,7 @@ module IMS::LTI::Models
     TYPE = 'RestService'
 
     add_attributes :endpoint, :format, :action
-    add_attribute :id, json_key:'@id'
+    add_attribute :id, json_key: '@id'
     add_attribute :type, json_key: '@type'
 
     def initialize(attributes = {})
@@ -13,8 +13,8 @@ module IMS::LTI::Models
 
     def profile
       RestServiceProfile.new(
-          service: endpoint,
-          action: action
+        service: endpoint,
+        action: action
       )
     end
 
@@ -25,6 +25,5 @@ module IMS::LTI::Models
     def formats
       [*format]
     end
-
   end
 end

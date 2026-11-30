@@ -9,6 +9,5 @@ module IMS::LTI::Models
       super(opts)
       self.context = CONTENT_ITEM_CONTAINER_CONTEXT
     end
-
   end
 end

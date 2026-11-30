@@ -2,7 +2,6 @@ require 'spec_helper'
 
 module IMS::LTI::Models
   describe LTIModel do
-
     it 'can initilize with a hash' do
       described_class.add_attributes(:one, :two)
       obj = described_class.new(one: 1, two: 2)
@@ -11,7 +10,7 @@ module IMS::LTI::Models
     end
 
     it 'when initialized with unsupported attributes' do
-      #swallow warning
+      # swallow warning
       expect {
         obj = described_class.new(one: 1, two: 2, three: 3)
         expect(obj.instance_variable_get('@one')).to be_nil
@@ -26,7 +25,6 @@ module IMS::LTI::Models
     end
 
     describe 'inherited attributes' do
-
       class A < described_class
         add_attribute :aisle
       end
@@ -44,9 +42,8 @@ module IMS::LTI::Models
         c.aisle = 'a'
         c.bdellium = 'b'
         c.czar = 'c'
-        expect(c.attributes).to eq({'aisle' => 'a', 'bdellium' => 'b', 'czar' => 'c'})
+        expect(c.attributes).to eq({ 'aisle' => 'a', 'bdellium' => 'b', 'czar' => 'c' })
       end
-
     end
 
     describe 'add_attribute' do
@@ -65,7 +62,6 @@ module IMS::LTI::Models
         ser_options = A.instance_variable_get(:'@serialization_options')
         expect(ser_options.map { |_, v| v.keys }.flatten.select { |k| k == :one }.size).to eq 0
       end
-
     end
 
     describe "#add_attributes" do
@@ -81,13 +77,13 @@ module IMS::LTI::Models
         model = described_class.new
         model.one = 1
         model.two = 2
-        expect(model.attributes).to eq({"one" => 1, "two" => 2})
+        expect(model.attributes).to eq({ "one" => 1, "two" => 2 })
       end
 
       it 'sets attributes' do
         described_class.add_attributes(:one, :two)
         model = described_class.new
-        model.attributes = {'one' => 1, 'two' => 2}
+        model.attributes = { 'one' => 1, 'two' => 2 }
         expect(model.one).to eq 1
         expect(model.two).to eq 2
       end
@@ -95,7 +91,7 @@ module IMS::LTI::Models
       it 'sets attributes from symbol' do
         described_class.add_attributes(:one, :two)
         model = described_class.new
-        model.attributes = {one: 1, two: 2}
+        model.attributes = { one: 1, two: 2 }
         expect(model.one).to eq 1
         expect(model.two).to eq 2
       end
@@ -104,7 +100,7 @@ module IMS::LTI::Models
         described_class.add_attributes(:one, :two)
         model = described_class.new
         model.two = 2
-        model.attributes = {one: 1}
+        model.attributes = { one: 1 }
         expect(model.one).to eq 1
         expect(model.two).to eq 2
       end
@@ -114,11 +110,9 @@ module IMS::LTI::Models
         described_class.add_attributes :one
         expect(described_class.attributes.select { |k| k == :one }.size).to eq 1
       end
-
     end
 
     describe 'attributes' do
-
       class Two < described_class
         add_attribute :a
       end
@@ -186,7 +180,6 @@ module IMS::LTI::Models
           model = SampleClass.new
           expect(model.as_json.keys).to_not include '@one'
         end
-
       end
 
       describe '#from_json' do
@@ -229,7 +222,6 @@ module IMS::LTI::Models
         end
 
         context "inherited class" do
-
           class TestSubclass < SampleClass
             add_attribute :dos
             add_attribute :tres, json_key: @tres
@@ -244,15 +236,12 @@ module IMS::LTI::Models
           it 'lets you add methods ad-hoc to parent classes' do
             SampleClass.add_attribute :sample
             obj = TestSubclass.new(sample: '123')
-            expect(obj.as_json).to eq({"sample" => '123'})
+            expect(obj.as_json).to eq({ "sample" => '123' })
           end
-
         end
-
       end
 
       describe '#self.from_json' do
-
         it 'deserializes json with json key mappings' do
           model = SampleClass.from_json('{"@one":1}')
           expect(model.one).to eq 1
@@ -262,41 +251,36 @@ module IMS::LTI::Models
           model = SampleClass.from_json('{"two": [{"a": "a"}, {"a": "b"}]}')
           expect(model.two.count).to eq 2
         end
-
       end
 
       context 'ext_ methods' do
-
         it 'pareses ext_ json' do
-          obj = SampleClass.from_json({ext_custom_field: 123}.to_json)
-          expect(obj.instance_variable_get('@ext_attributes')).to eq({ext_custom_field: 123})
+          obj = SampleClass.from_json({ ext_custom_field: 123 }.to_json)
+          expect(obj.instance_variable_get('@ext_attributes')).to eq({ ext_custom_field: 123 })
         end
 
         it 'convert ext_ attributes back to json' do
           obj = SampleClass.new
-          obj.instance_variable_set('@ext_attributes', {ext_custom_field: 456})
+          obj.instance_variable_set('@ext_attributes', { ext_custom_field: 456 })
           expect(obj.to_json).to eq '{"ext_custom_field":456}'
         end
 
         it 'sets ext_ attributes via method call' do
           obj = SampleClass.new
           obj.ext_custom_field = 789
-          expect(obj.instance_variable_get('@ext_attributes')).to eq({ext_custom_field: 789})
+          expect(obj.instance_variable_get('@ext_attributes')).to eq({ ext_custom_field: 789 })
         end
 
         it 'returns ext_ attributes via method call' do
           obj = SampleClass.new
-          obj.instance_variable_set('@ext_attributes', {ext_custom_field: 456})
+          obj.instance_variable_set('@ext_attributes', { ext_custom_field: 456 })
           expect(obj.ext_custom_field).to eq 456
         end
-
-
       end
 
       context 'unknown methods' do
-
         it 'parses unknown json' do
-          obj = SampleClass.from_json({unknown_custom_field: 123}.to_json)
+          obj = SampleClass.from_json({ unknown_custom_field: 123 }.to_json)
           expect(obj.unknown_custom_field).to eq 123
         end
 
@@ -310,10 +294,7 @@ module IMS::LTI::Models
           obj.unknown_custom_field = 789
           expect(obj.unknown_custom_field).to eq 789
         end
-
       end
-
     end
-
   end
 end

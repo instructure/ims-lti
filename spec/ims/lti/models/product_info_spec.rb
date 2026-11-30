@@ -2,22 +2,20 @@ require 'spec_helper'
 
 module IMS::LTI::Models
   describe ProductInfo do
-
     it 'serializes to JSON' do
-      subject.product_name = double('description', as_json: {'json_key'=> 'json_value'})
+      subject.product_name = double('description', as_json: { 'json_key' => 'json_value' })
       subject.product_version = '1.0'
-      subject.description = double('description', as_json: {'json_key'=> 'json_value'})
-      subject.technical_description = double('technical_description', as_json: {'json_key'=> 'json_value'})
-      subject.product_family = double('product_family', as_json: {'json_key'=> 'json_value'})
+      subject.description = double('description', as_json: { 'json_key' => 'json_value' })
+      subject.technical_description = double('technical_description', as_json: { 'json_key' => 'json_value' })
+      subject.product_family = double('product_family', as_json: { 'json_key' => 'json_value' })
 
       expect(subject.as_json).to eq({
-                                      'product_name' => {'json_key' => 'json_value'},
+                                      'product_name' => { 'json_key' => 'json_value' },
                                       'product_version' => '1.0',
-                                      'description' => {'json_key' => 'json_value'},
-                                      'technical_description' => {'json_key' => 'json_value'},
-                                      'product_family' => {'json_key' => 'json_value'}
+                                      'description' => { 'json_key' => 'json_value' },
+                                      'technical_description' => { 'json_key' => 'json_value' },
+                                      'product_family' => { 'json_key' => 'json_value' }
                                     })
-
     end
 
     it 'creates the product name' do
@@ -31,6 +29,5 @@ module IMS::LTI::Models
       expect(subject.description.default_value).to eq 'product description'
       expect(subject.description.key).to eq 'product.description'
     end
-
   end
 end

@@ -13,7 +13,7 @@ end
 class Serializable
   attr_reader :field1, :field2, :field3, :field4, :field5, :field6, :field7, :field8
 
-  def initialize(opts={})
+  def initialize(opts = {})
     @field1 = opts[:field1]
     @field2 = opts[:field2]
     @field3 = opts[:field3]
@@ -24,7 +24,7 @@ class Serializable
     @field8 = opts[:field8]
   end
 
-  def as_json(opts={})
+  def as_json(opts = {})
     { foo: :bar, bar: :foo }
   end
 end
@@ -35,14 +35,14 @@ module IMS::LTI::Serializers
       context 'with an object that has values for all fields' do
         let(:obj) do
           Serializable.new({
-            field1: 1,
-            field2: 2,
-            field3: 3,
-            field4: 4,
-            field5: 5,
-            field6: Serializable.new,
-            field7: [Serializable.new, Serializable.new]
-          })
+                             field1: 1,
+                             field2: 2,
+                             field3: 3,
+                             field4: 4,
+                             field5: 5,
+                             field6: Serializable.new,
+                             field7: [Serializable.new, Serializable.new]
+                           })
         end
 
         let(:output) { Serializer.as_json(obj) }
@@ -77,14 +77,14 @@ module IMS::LTI::Serializers
       context 'with an object that has no values for all fields' do
         let(:obj) do
           Serializable.new({
-            field1: nil,
-            field2: nil,
-            field3: nil,
-            field4: nil,
-            field5: nil,
-            field6: nil,
-            field7: nil
-          })
+                             field1: nil,
+                             field2: nil,
+                             field3: nil,
+                             field4: nil,
+                             field5: nil,
+                             field6: nil,
+                             field7: nil
+                           })
         end
 
         let(:output) { Serializer.as_json(obj) }
@@ -114,15 +114,15 @@ module IMS::LTI::Serializers
     describe '.to_json' do
       let(:obj) do
         Serializable.new({
-          field1: 1,
-          field2: 2,
-          field3: 3,
-          field4: nil,
-          field5: nil,
-          field6: Serializable.new,
-          field7: nil,
-          field8: [Serializable.new]
-        })
+                           field1: 1,
+                           field2: 2,
+                           field3: 3,
+                           field4: nil,
+                           field5: nil,
+                           field6: Serializable.new,
+                           field7: nil,
+                           field8: [Serializable.new]
+                         })
       end
 
       it 'outputs valid json' do
@@ -155,7 +155,6 @@ module IMS::LTI::Serializers
           has_list_of_serializables: false
         }
         expect(options).to eq expected_options
-
       end
 
       it 'returns the options for an attribute added with .set_attribute' do

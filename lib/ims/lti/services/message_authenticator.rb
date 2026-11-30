@@ -1,6 +1,5 @@
 module IMS::LTI::Services
   class MessageAuthenticator
-
     attr_reader :launch_url, :params, :message, :simple_oauth_header, :signature, :consumer_key
 
     def initialize(launch_url, params, secret)
@@ -12,12 +11,11 @@ module IMS::LTI::Services
       @secret = secret
     end
 
-
     def valid_signature?
-       return valid_jwt? if message.jwt
-       return false if signature.nil?
+      return valid_jwt? if message.jwt
+      return false if signature.nil?
 
-       simple_oauth_header.valid?
+      simple_oauth_header.valid?
     end
 
     def message
@@ -31,7 +29,8 @@ module IMS::LTI::Services
     def simple_oauth_header
       @simple_oauth_header ||= begin
         @simple_oauth_header = SimpleOAuth::Header.new(
-          :post, launch_url,
+          :post,
+          launch_url,
           @parsed_params,
           @options.merge(
             {
@@ -53,7 +52,6 @@ module IMS::LTI::Services
       simple_oauth_header.signed_attributes.merge(@parsed_params)
     end
 
-
     private
 
     def valid_jwt?
@@ -61,7 +59,7 @@ module IMS::LTI::Services
         jwt = JSON::JWT.decode(message.jwt, @secret)
         aud1 = Addressable::URI.parse(jwt['aud'])
         aud2 = Addressable::URI.parse(launch_url)
-        [aud1, aud2].each{ |aud| aud.fragment = '' }
+        [aud1, aud2].each { |aud| aud.fragment = '' }
         aud1.normalize == aud2.normalize
       rescue JSON::JWS::VerificationFailed
         false
@@ -79,6 +77,5 @@ module IMS::LTI::Services
         array
       end
     end
-
   end
 end

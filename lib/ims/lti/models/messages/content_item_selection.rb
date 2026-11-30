@@ -22,11 +22,10 @@ module IMS::LTI::Models::Messages
       if content_items
         params = self.class.send("parameters")
         params.delete('content_items')
-        collect_attributes(params).merge({'content_items' => IMS::LTI::Models::ContentItemContainer.new(graph: content_items).to_json})
+        collect_attributes(params).merge({ 'content_items' => IMS::LTI::Models::ContentItemContainer.new(graph: content_items).to_json })
       else
         super
       end
     end
-
   end
 end

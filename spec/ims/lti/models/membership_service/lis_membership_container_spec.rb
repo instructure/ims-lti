@@ -8,10 +8,10 @@ module IMS::LTI::Models::MembershipService
     end
 
     let(:container) do
-        container = LISMembershipContainer.new({
-          id: 1,
-          membership_subject: serializable
-        })
+      container = LISMembershipContainer.new({
+                                               id: 1,
+                                               membership_subject: serializable
+                                             })
     end
 
     let(:serializable) do

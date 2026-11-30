@@ -2,7 +2,6 @@ require 'spec_helper'
 
 module IMS::LTI::Models
   describe SecurityProfile do
-
     it 'has a security_profile_name attribute' do
       subject.security_profile_name = 'test'
       expect(subject.security_profile_name).to eq 'test'
@@ -17,6 +16,5 @@ module IMS::LTI::Models
       subject.digest_algorithm = 'test'
       expect(subject.digest_algorithms).to eq ['test']
     end
-
   end
 end

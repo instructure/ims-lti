@@ -1,6 +1,5 @@
 module IMS::LTI::Models::ContentItems
   class FileItem < ContentItem
-
     add_attribute :copy_advice, json_key: 'copyAdvice'
     add_attribute :expires_at, json_key: 'expiresAt'
 
@@ -10,6 +9,5 @@ module IMS::LTI::Models::ContentItems
       super(attributes)
       self.type = TYPE
     end
-
   end
 end

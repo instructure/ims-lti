@@ -13,4 +13,3 @@ class FakeListOfSerializables
     []
   end
 end
-

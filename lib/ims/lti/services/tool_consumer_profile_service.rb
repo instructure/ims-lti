@@ -1,6 +1,5 @@
 module IMS::LTI::Services
   class ToolConsumerProfileService
-
     attr_accessor :tcp
 
     def initialize(tool_consumer_profile)
@@ -11,6 +10,5 @@ module IMS::LTI::Services
       capabilities.unshift(capability)
       (capabilities - tcp.capabilities_offered).empty?
     end
-
   end
 end

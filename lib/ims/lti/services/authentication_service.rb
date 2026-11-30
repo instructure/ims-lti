@@ -1,8 +1,13 @@
 module IMS::LTI::Services
   class AuthenticationService
-
-    attr_accessor :connection, :iss, :aud, :sub, :secret, :grant_type,
-                  :additional_claims, :additional_params
+    attr_accessor :connection,
+                  :iss,
+                  :aud,
+                  :sub,
+                  :secret,
+                  :grant_type,
+                  :additional_claims,
+                  :additional_params
     attr_writer :secret
 
     def initialize(iss:, aud:, sub:, secret:)
@@ -58,10 +63,10 @@ module IMS::LTI::Services
         body.merge!(@additional_params)
         response = connection.post(aud, body)
         raise IMS::LTI::Errors::AuthenticationFailedError.new(response: response) unless response.success?
+
         @_response_time = Time.now
         response.body
       end
     end
-
   end
 end

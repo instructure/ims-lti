@@ -9,11 +9,11 @@ module IMS::LTI::Models::MembershipService
 
     let(:context) do
       context = Context.new({
-        id: 1,
-        membership: list_of_serializables,
-        name: 'My Context',
-        context_id: 1
-      })
+                              id: 1,
+                              membership: list_of_serializables,
+                              name: 'My Context',
+                              context_id: 1
+                            })
     end
 
     let(:list_of_serializables) do

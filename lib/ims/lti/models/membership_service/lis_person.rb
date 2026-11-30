@@ -2,7 +2,7 @@ module IMS::LTI::Models::MembershipService
   class LISPerson < Person
     attr_reader :email, :result_sourced_id, :sourced_id, :user_id, :sis_id
 
-    def initialize(opts={})
+    def initialize(opts = {})
       super(opts)
       @email = opts[:email]
       @result_sourced_id = opts[:result_sourced_id]

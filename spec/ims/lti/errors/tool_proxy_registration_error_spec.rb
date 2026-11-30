@@ -2,7 +2,6 @@ require 'spec_helper'
 
 module IMS::LTI::Errors
   describe ToolProxyRegistrationError do
-
     it 'sets the response_body attribute' do
       s = described_class.new(401, 'test')
       expect(s.response_body).to eq 'test'
