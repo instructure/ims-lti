@@ -7,8 +7,8 @@ module IMS::LTI::Services
     let(:launch_url) { "http://www.example.com" }
     let(:params) { { user_id: "123", lti_message_type: IMS::LTI::Models::Messages::BasicLTILaunchRequest::MESSAGE_TYPE } }
     let(:oauth_consumer_key) { "key" }
-    let (:secret) { "secret" }
-    let (:signed_params) do
+    let(:secret) { "secret" }
+    let(:signed_params) do
       header = SimpleOAuth::Header.new(
         :post,
         launch_url,
@@ -18,6 +18,7 @@ module IMS::LTI::Services
       )
       header.signed_attributes.merge(params)
     end
+
     subject { MessageAuthenticator.new(launch_url, signed_params, secret) }
 
     describe "#valid" do

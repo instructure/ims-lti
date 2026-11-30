@@ -15,26 +15,26 @@ module IMS::LTI::Models::Messages
     end
 
     it "returns required param names" do
-      expect(described_class.required_params).to eq [:lti_message_type,
-                                                     :lti_version,
-                                                     :reg_key,
-                                                     :reg_password,
-                                                     :tc_profile_url,
-                                                     :launch_presentation_return_url,
-                                                     :tool_proxy_guid,
-                                                     :tool_proxy_url]
+      expect(described_class.required_params).to eq %i[lti_message_type
+                                                       lti_version
+                                                       reg_key
+                                                       reg_password
+                                                       tc_profile_url
+                                                       launch_presentation_return_url
+                                                       tool_proxy_guid
+                                                       tool_proxy_url]
     end
 
     it "returns recommended param names" do
-      expect(described_class.recommended_params).to eq [:user_id,
-                                                        :roles,
-                                                        :launch_presentation_document_target,
-                                                        :launch_presentation_width,
-                                                        :launch_presentation_height]
+      expect(described_class.recommended_params).to eq %i[user_id
+                                                          roles
+                                                          launch_presentation_document_target
+                                                          launch_presentation_width
+                                                          launch_presentation_height]
     end
 
     it "returns optional param names" do
-      expect(described_class.optional_params).to eq [:launch_presentation_locale, :launch_presentation_css_url]
+      expect(described_class.optional_params).to eq %i[launch_presentation_locale launch_presentation_css_url]
     end
 
     it "returns deprecated param names" do
@@ -42,7 +42,7 @@ module IMS::LTI::Models::Messages
     end
 
     describe "#generate_key_and_password" do
-      before(:each) do
+      before do
         allow(SecureRandom).to receive(:uuid).and_return("random_uuid")
       end
 
@@ -57,7 +57,7 @@ module IMS::LTI::Models::Messages
       end
 
       it "returns the key and secret" do
-        expect(subject.generate_key_and_password).to eq 2.times.map { "random_uuid" }
+        expect(subject.generate_key_and_password).to eq(2.times.map { "random_uuid" })
       end
     end
   end

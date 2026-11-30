@@ -10,7 +10,7 @@ module IMS::LTI::Models
 
     def initialize(attributes = {})
       @type = TYPE
-      super(attributes)
+      super
     end
 
     def profile

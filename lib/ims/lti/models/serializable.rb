@@ -7,7 +7,7 @@ module IMS::LTI::Models
       Object.const_get(class_name).as_json(self)
     end
 
-    def to_json
+    def to_json(*_args)
       as_json.to_json
     end
   end

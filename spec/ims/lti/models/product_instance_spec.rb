@@ -15,7 +15,7 @@ module IMS::LTI::Models
                                       "product_info" => { "json_key" => "json_value" },
                                       "service_owner" => { "json_key" => "json_value" },
                                       "service_provider" => { "json_key" => "json_value" },
-                                      "support" => { "json_key" => "json_value" },
+                                      "support" => { "json_key" => "json_value" }
                                     })
     end
   end

@@ -13,7 +13,7 @@ module IMS::LTI::Models::ContentItems
     TYPE = "ContentItem"
 
     def initialize(attributes = {})
-      super(attributes)
+      super
       self.type = TYPE
     end
 

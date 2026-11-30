@@ -33,7 +33,7 @@ module IMS::LTI::Models::Messages
     MESSAGE_TYPE = "basic-lti-launch-request"
 
     def initialize(attrs = {})
-      super(attrs)
+      super
       self.lti_message_type = MESSAGE_TYPE
     end
   end

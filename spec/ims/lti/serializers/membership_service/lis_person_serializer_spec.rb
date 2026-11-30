@@ -5,16 +5,16 @@ require "spec_helper"
 module IMS::LTI::Serializers::MembershipService
   describe LISPersonSerializer do
     it "serializes the right set of attributes" do
-      expected_attributes = [:id,
-                             :name,
-                             :img,
-                             :email,
-                             :family_name,
-                             :given_name,
-                             :result_sourced_id,
-                             :sourced_id,
-                             :user_id,
-                             :sis_id]
+      expected_attributes = %i[id
+                               name
+                               img
+                               email
+                               family_name
+                               given_name
+                               result_sourced_id
+                               sourced_id
+                               user_id
+                               sis_id]
       expect(LISPersonSerializer.attributes).to match_array expected_attributes
     end
 

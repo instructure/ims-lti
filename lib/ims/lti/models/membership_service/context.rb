@@ -5,7 +5,7 @@ module IMS::LTI::Models::MembershipService
     attr_reader :context_id
 
     def initialize(opts = {})
-      super(opts)
+      super
       @type = "Context"
       @context_id = opts[:context_id]
     end

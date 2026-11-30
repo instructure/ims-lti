@@ -5,7 +5,7 @@ require "spec_helper"
 module IMS::LTI::Serializers::MembershipService
   describe ContainerSerializer do
     it "serializes the right set of attributes" do
-      expected_attributes = [:membership_predicate, :membership_subject]
+      expected_attributes = %i[membership_predicate membership_subject]
       expect(ContainerSerializer.attributes).to match_array expected_attributes
     end
 

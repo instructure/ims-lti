@@ -5,7 +5,7 @@ module IMS::LTI::Models::MembershipService
     attr_reader :family_name, :name, :img, :given_name
 
     def initialize(opts = {})
-      super(opts)
+      super
       @family_name = opts[:family_name]
       @name = opts[:name]
       @img = opts[:img]

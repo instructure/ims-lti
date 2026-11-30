@@ -4,11 +4,6 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Person do
-    it "includes IMS::LTI::Models::Serializable" do
-      includes = Person.ancestors.select { |o| o.class == Module }
-      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
-    end
-
     let(:person) do
       Person.new({
                    id: 1,
@@ -17,6 +12,11 @@ module IMS::LTI::Models::MembershipService
                    img: "url",
                    given_name: "Test"
                  })
+    end
+
+    it "includes IMS::LTI::Models::Serializable" do
+      includes = Person.ancestors.select { |o| o.class == Module }
+      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
     end
 
     describe "#initialize" do

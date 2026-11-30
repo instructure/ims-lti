@@ -5,7 +5,7 @@ require "spec_helper"
 module IMS::LTI::Serializers::MembershipService
   describe PageSerializer do
     it "serializes the right set of attributes" do
-      expected_attributes = [:id, :type, :context, :differences, :next_page, :page_of]
+      expected_attributes = %i[id type context differences next_page page_of]
       expect(PageSerializer.attributes).to match_array expected_attributes
     end
 

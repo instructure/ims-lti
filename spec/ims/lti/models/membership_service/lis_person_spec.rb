@@ -18,7 +18,7 @@ module IMS::LTI::Models::MembershipService
       }
     end
     let(:lis_person) do
-      lis_person = LISPerson.new(lis_person_params)
+      LISPerson.new(lis_person_params)
     end
 
     it "includes IMS::LTI::Models::Serializable" do

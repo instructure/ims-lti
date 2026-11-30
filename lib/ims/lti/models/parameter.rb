@@ -9,18 +9,15 @@ module IMS::LTI::Models
     end
 
     def self.process_params(parameters, lookup_hash)
-      [*parameters].inject({}) do |hash, param|
+      [*parameters].each_with_object({}) do |param, hash|
         hash[param.name] =
-          param.fixed? ? param.fixed : expand_variable(lookup_hash[param.variable]) || "$" + param.variable
-        hash
+          param.fixed? ? param.fixed : expand_variable(lookup_hash[param.variable]) || ("$" + param.variable)
       end
     end
 
-    def ==(obj)
-      self.fixed? == obj.fixed? && self.name == obj.name && self.fixed == obj.fixed
+    def ==(other)
+      fixed? == other.fixed? && name == other.name && fixed == other.fixed
     end
-
-    private
 
     def self.expand_variable(value)
       value.respond_to?(:call) ? value.call : value

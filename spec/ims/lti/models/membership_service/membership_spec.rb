@@ -4,22 +4,21 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Membership do
+    let(:serializable) do
+      FakeSerializable.new
+    end
+    let(:membership) do
+      Membership.new({
+                       id: 1,
+                       status: 2,
+                       member: serializable,
+                       role: 4
+                     })
+    end
+
     it "includes IMS::LTI::Models::Serializable" do
       includes = Membership.ancestors.select { |o| o.class == Module }
       expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
-    end
-
-    let(:membership) do
-      membership = Membership.new({
-                                    id: 1,
-                                    status: 2,
-                                    member: serializable,
-                                    role: 4
-                                  })
-    end
-
-    let(:serializable) do
-      FakeSerializable.new
     end
 
     describe "#initialize" do

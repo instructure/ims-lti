@@ -7,7 +7,7 @@ module IMS::LTI::Models::ContentItems
     TYPE = "LtiLinkItem"
 
     def initialize(attributes = {})
-      super(attributes)
+      super
       self.type = TYPE
     end
   end

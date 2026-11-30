@@ -45,9 +45,10 @@ module IMS::LTI::Models
 
       it "handles procs for variables" do
         param = described_class.new(name: "param1", variable: "my.variable.value")
-        p = described_class.process_params(param, { "my.variable.value" => Proc.new { 123 } })
+        p = described_class.process_params(param, { "my.variable.value" => proc { 123 } })
         expect(p["param1"]).to eq 123
       end
+
       it "returns the variable with a $ prepended if it ca not be expanded" do
         param = described_class.new(name: "param1", variable: "my.variable.value")
         p = described_class.process_params(param, {})
@@ -74,35 +75,35 @@ module IMS::LTI::Models
         subject.name = "my_name"
         subject.variable = "my_variable_value"
         param = described_class.new(name: subject.name, fixed: "my_fixed_value")
-        expect(subject).to_not eq param
+        expect(subject).not_to eq param
       end
 
       it "is not equal when both are fixed, the names are the same, and fixed values are different" do
         subject.name = "my_name"
         subject.fixed = "my_fixed_value"
         param = described_class.new(name: subject.name, fixed: "my_other_fixed_value")
-        expect(subject).to_not eq param
+        expect(subject).not_to eq param
       end
 
       it "is not equal when both are fixed, the names are different, and fixed values are the same" do
         subject.name = "my_name"
         subject.fixed = "my_fixed_value"
         param = described_class.new(name: "my_other_name", fixed: subject.fixed)
-        expect(subject).to_not eq param
+        expect(subject).not_to eq param
       end
 
       it "is not equal when both are variable, the names are the same, and variable values are different" do
         subject.name = "my_name"
         subject.variable = "my_variable_value"
         param = described_class.new(name: subject.name, fixed: "my_other_variable_value")
-        expect(subject).to_not eq param
+        expect(subject).not_to eq param
       end
 
       it "is not equal when both are variable, the names are different, and variable values are the same" do
         subject.name = "my_name"
         subject.variable = "my_varaible_value"
         param = described_class.new(name: "my_other_name", fixed: subject.variable)
-        expect(subject).to_not eq param
+        expect(subject).not_to eq param
       end
     end
   end

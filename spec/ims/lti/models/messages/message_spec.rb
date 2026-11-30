@@ -55,7 +55,7 @@ module IMS::LTI::Models::Messages
       end
 
       it "returns required param names" do
-        expect(described_class.required_params).to eq [:lti_message_type, :lti_version]
+        expect(described_class.required_params).to eq %i[lti_message_type lti_version]
       end
 
       it "returns unknown params" do
@@ -104,14 +104,14 @@ module IMS::LTI::Models::Messages
     describe "#add_custom_params" do
       it 'prepends "custom_" to the param' do
         message.add_custom_params("foo" => "bar")
-        params = message.instance_variable_get("@custom_params")
+        params = message.instance_variable_get(:@custom_params)
         expect(params.keys.size).to eq 1
         expect(params.keys.first).to eq "custom_foo"
       end
 
       it "handles symbols" do
         message.add_custom_params(foo: "bar")
-        params = message.instance_variable_get("@custom_params")
+        params = message.instance_variable_get(:@custom_params)
         expect(params.keys.first).to eq "custom_foo"
       end
     end
@@ -158,7 +158,7 @@ module IMS::LTI::Models::Messages
 
           params = message.signed_post_params("secret")
           expect(params[:oauth_consumer_key]).to eq "key"
-          expect(params).to_not include("oauth_consumer_key")
+          expect(params).not_to include("oauth_consumer_key")
         end
 
         it "includes oauth_params" do
@@ -183,7 +183,7 @@ module IMS::LTI::Models::Messages
             "http://www.example.com",
             {
               "custom_user_id" => "abc\r\ndef",
-              "oauth_consumer_key" => "key",
+              "oauth_consumer_key" => "key"
             },
             "secret"
           ).and_call_original
@@ -277,6 +277,7 @@ module IMS::LTI::Models::Messages
       let(:launch_url) { "http://www.example.com" }
       let(:originating_domain) { "instructure.com" }
       let(:consumer_key) { "key" }
+
       subject(:message) { Message.new(consumer_key:) }
 
       describe "#jwt_params" do
@@ -319,14 +320,14 @@ module IMS::LTI::Models::Messages
           Timecop.freeze do
             jwt = message.to_jwt(private_key:, originating_domain:)
             json = JSON::JWT.decode(jwt, private_key)
-            expect(json[:exp]).to eq (Time.now + 60 * 5).to_i
+            expect(json[:exp]).to eq (Time.now + (60 * 5)).to_i
           end
         end
 
         it "sets a 'jti'" do
           jwt = message.to_jwt(private_key:, originating_domain:)
           json = JSON::JWT.decode(jwt, private_key)
-          expect(json[:jti]).to_not be_nil
+          expect(json[:jti]).not_to be_nil
         end
 
         it "creates a new jti each time" do
@@ -334,19 +335,20 @@ module IMS::LTI::Models::Messages
           jwt2 = message.to_jwt(private_key:, originating_domain:)
           json1 = JSON::JWT.decode(jwt1, private_key)
           json2 = JSON::JWT.decode(jwt2, private_key)
-          expect(json1[:jti]).to_not eq json2[:jti]
+          expect(json1[:jti]).not_to eq json2[:jti]
         end
 
         context "ims claims" do
           let(:user_id) { "user_id" }
+
           it "sets ims claims" do
-            roles = ["Instructor", "Student"]
+            roles = %w[Instructor Student]
             message = Message.new(roles:)
             message.custom_user_id = user_id
             message.ext_life_universe_everything = 42
             jwt = message.to_jwt(private_key:, originating_domain:)
             json = JSON::JWT.decode(jwt, private_key)[:"org.imsglobal.lti.message"]
-            expect(json).to eq (
+            expect(json).to eq(
               {
                 "roles" => roles,
                 "custom" => {
@@ -382,9 +384,9 @@ module IMS::LTI::Models::Messages
 
       it "converts mixed CR/LF/CRLF to all consistent CRLF" do
         expect(described_class.convert_param_values_to_crlf_endings(
-                 foo: "abc\r\r\n\rdef\n\nghi",
+                 foo: "abc\r\r\n\rdef\n\nghi"
                )).to eq(
-                 foo: "abc\r\n\r\n\r\ndef\r\n\r\nghi",
+                 foo: "abc\r\n\r\n\r\ndef\r\n\r\nghi"
                )
       end
 

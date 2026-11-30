@@ -7,7 +7,7 @@ module IMS::LTI::Models
 
     def initialize(attributes = {})
       @type = "RestServiceProfile"
-      super(attributes)
+      super
     end
 
     def actions

@@ -10,7 +10,7 @@ module IMS::LTI::Models::Messages
     add_optional_params :launch_presentation_locale, :launch_presentation_css_url
 
     def initialize(attrs = {})
-      super(attrs)
+      super
     end
   end
 end

@@ -5,7 +5,7 @@ module IMS::LTI::Models::MembershipService
     attr_reader :email, :result_sourced_id, :sourced_id, :user_id, :sis_id
 
     def initialize(opts = {})
-      super(opts)
+      super
       @email = opts[:email]
       @result_sourced_id = opts[:result_sourced_id]
       @sourced_id = opts[:sourced_id]

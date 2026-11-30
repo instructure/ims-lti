@@ -8,7 +8,7 @@ module IMS::LTI::Models
     CONTENT_ITEM_CONTAINER_CONTEXT = "http://purl.imsglobal.org/ctx/lti/v1/ContentItem"
 
     def initialize(opts = {})
-      super(opts)
+      super
       self.context = CONTENT_ITEM_CONTAINER_CONTEXT
     end
   end

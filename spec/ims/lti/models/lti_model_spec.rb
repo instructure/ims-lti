@@ -13,12 +13,12 @@ module IMS::LTI::Models
 
     it "when initialized with unsupported attributes" do
       # swallow warning
-      expect {
+      expect do
         obj = described_class.new(one: 1, two: 2, three: 3)
-        expect(obj.instance_variable_get("@one")).to be_nil
-        expect(obj.instance_variable_get("@two")).to be_nil
-        expect(obj.instance_variable_get("@three")).to be_nil
-      }
+        expect(obj.instance_variable_get(:@one)).to be_nil
+        expect(obj.instance_variable_get(:@two)).to be_nil
+        expect(obj.instance_variable_get(:@three)).to be_nil
+      end
     end
 
     it "stores unknown attributes" do
@@ -61,7 +61,7 @@ module IMS::LTI::Models
       it "only takes the last options set for the attribute" do
         A.add_attribute :one, json_key: "one"
         A.add_attribute :one
-        ser_options = A.instance_variable_get(:"@serialization_options")
+        ser_options = A.instance_variable_get(:@serialization_options)
         expect(ser_options.map { |_, v| v.keys }.flatten.select { |k| k == :one }.size).to eq 0
       end
     end
@@ -180,7 +180,7 @@ module IMS::LTI::Models
 
         it "handles nil json_key values" do
           model = SampleClass.new
-          expect(model.as_json.keys).to_not include "@one"
+          expect(model.as_json.keys).not_to include "@one"
         end
       end
 
@@ -258,24 +258,24 @@ module IMS::LTI::Models
       context "ext_ methods" do
         it "pareses ext_ json" do
           obj = SampleClass.from_json({ ext_custom_field: 123 }.to_json)
-          expect(obj.instance_variable_get("@ext_attributes")).to eq({ ext_custom_field: 123 })
+          expect(obj.instance_variable_get(:@ext_attributes)).to eq({ ext_custom_field: 123 })
         end
 
         it "convert ext_ attributes back to json" do
           obj = SampleClass.new
-          obj.instance_variable_set("@ext_attributes", { ext_custom_field: 456 })
+          obj.instance_variable_set(:@ext_attributes, { ext_custom_field: 456 })
           expect(obj.to_json).to eq '{"ext_custom_field":456}'
         end
 
         it "sets ext_ attributes via method call" do
           obj = SampleClass.new
           obj.ext_custom_field = 789
-          expect(obj.instance_variable_get("@ext_attributes")).to eq({ ext_custom_field: 789 })
+          expect(obj.instance_variable_get(:@ext_attributes)).to eq({ ext_custom_field: 789 })
         end
 
         it "returns ext_ attributes via method call" do
           obj = SampleClass.new
-          obj.instance_variable_set("@ext_attributes", { ext_custom_field: 456 })
+          obj.instance_variable_set(:@ext_attributes, { ext_custom_field: 456 })
           expect(obj.ext_custom_field).to eq 456
         end
       end

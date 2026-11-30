@@ -38,7 +38,7 @@ module IMS::LTI::Services
 
     let(:auth_service) { AuthenticationService.new(iss:, aud:, sub:, secret:) }
 
-    before(:each) do
+    before do
       auth_service.connection = faraday
     end
 
@@ -75,16 +75,18 @@ module IMS::LTI::Services
         end
 
         it "includes the response object in the AuthenticationFailedError" do
-          begin
-            auth_service.access_token
-          rescue IMS::LTI::Errors::AuthenticationFailedError => e
-            expect(e.response).to_not be_nil
-          end
+          auth_service.access_token
+        rescue IMS::LTI::Errors::AuthenticationFailedError => e
+          expect(e.response).not_to be_nil
         end
 
         it "only caches the response if it was successful" do
           expect(faraday).to receive(:post).twice.and_call_original
-          2.times { auth_service.access_token rescue nil }
+          2.times do
+            auth_service.access_token
+          rescue
+            nil
+          end
         end
       end
 

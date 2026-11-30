@@ -4,8 +4,8 @@ require "uri"
 
 module IMS::LTI::Models
   class LTIModel
-    LTI_VERSION_2P0 = "LTI-2p0".freeze
-    LTI_VERSION_2P1 = "LTI-2p1".freeze
+    LTI_VERSION_2P0 = "LTI-2p0"
+    LTI_VERSION_2P1 = "LTI-2p1"
 
     def initialize(attributes = {})
       @ext_attributes = {}
@@ -15,11 +15,11 @@ module IMS::LTI::Models
 
     def self.add_attributes(attribute, *attrs)
       attrs.unshift(attribute)
-      attrs -= self.attributes
-      if attrs.size > 0
-        self.attributes += attrs
-        attr_accessor(attrs.shift, *attrs)
-      end
+      attrs -= attributes
+      return unless attrs.size > 0
+
+      self.attributes += attrs
+      attr_accessor(attrs.shift, *attrs)
     end
 
     def self.add_attribute(attribute, options = {})
@@ -27,13 +27,17 @@ module IMS::LTI::Models
       keys = @serialization_options.keys + options.keys
       keys.each do |k|
         @serialization_options[k] ||= {}
-        options.has_key?(k) ? @serialization_options[k][attribute] =
-                                options[k] : @serialization_options[k].delete(attribute)
+        if options.has_key?(k)
+          @serialization_options[k][attribute] =
+            options[k]
+        else
+          @serialization_options[k].delete(attribute)
+        end
       end
-      unless self.attributes.include? attribute
-        self.attributes += [attribute]
-        attr_accessor(attribute)
-      end
+      return if attributes.include? attribute
+
+      self.attributes += [attribute]
+      attr_accessor(attribute)
     end
 
     def self.inherit_attributes(attrs)
@@ -42,7 +46,7 @@ module IMS::LTI::Models
     end
 
     def self.inherited(subclass)
-      subclass.inherit_attributes(self.attributes)
+      subclass.inherit_attributes(attributes)
       super
     end
 
@@ -53,8 +57,8 @@ module IMS::LTI::Models
     def attributes
       attrs = {}
       self.class.attributes.each do |a|
-        value = instance_variable_get("@#{a.to_s}")
-        attrs[a.to_s] = value unless value == nil
+        value = instance_variable_get("@#{a}")
+        attrs[a.to_s] = value unless value.nil?
       end
       attrs
     end
@@ -62,8 +66,8 @@ module IMS::LTI::Models
     def attributes=(attrs)
       attrs.each do |k, v|
         if self.class.attributes.include?(k.to_sym)
-          send(("#{k}=").to_sym, v)
-        elsif k.to_s =~ /^ext_/
+          send(:"#{k}=", v)
+        elsif /^ext_/.match?(k.to_s)
           @ext_attributes[k.to_sym] = v
         else
           warn("Unknown attribute '#{k}'")
@@ -90,8 +94,8 @@ module IMS::LTI::Models
       json_hash
     end
 
-    def to_json
-      self.as_json.to_json
+    def to_json(*_args)
+      as_json.to_json
     end
 
     def from_json(json)
@@ -109,8 +113,8 @@ module IMS::LTI::Models
       end
     end
 
-    def method_missing(meth, *args, &block)
-      proc = ->(attr, hash) { meth =~ /=$/ ? hash[attr] = args[0] : hash[attr] }
+    def method_missing(meth, *args, &)
+      proc = ->(attr, hash) { /=$/.match?(meth) ? hash[attr] = args[0] : hash[attr] }
       if (match = /^ext_([^=$]*)/.match(meth))
         proc.call(match.to_s.to_sym, @ext_attributes)
       elsif (match = /([^=$]*)/.match(meth))
@@ -150,20 +154,22 @@ module IMS::LTI::Models
       if attrs = serialization_attrs_for(:json_key)
         conversion_attrs = serialization_attrs_for(:json_converter)
         relation_attrs = serialization_attrs_for(:relation)
-        attrs.each { |attr|
-          result[json_key(attr)] =
-            attributes[attr.to_s] unless (conversion_attrs | relation_attrs).include?(attr) || attributes[attr.to_s].nil?
-        }
+        attrs.each do |attr|
+          unless (conversion_attrs | relation_attrs).include?(attr) || attributes[attr.to_s].nil?
+            result[json_key(attr)] =
+              attributes[attr.to_s]
+          end
+        end
       end
       result
     end
 
     def change_json_keys_to_attrs!(json_hash)
-      if attrs = serialization_attrs_for(:json_key)
-        attrs.each do |attr|
-          key = json_key(attr)
-          json_hash[attr.to_s] = json_hash.delete(key) if json_hash.has_key?(key)
-        end
+      return unless attrs = serialization_attrs_for(:json_key)
+
+      attrs.each do |attr|
+        key = json_key(attr)
+        json_hash[attr.to_s] = json_hash.delete(key) if json_hash.has_key?(key)
       end
     end
 
@@ -178,14 +184,14 @@ module IMS::LTI::Models
     end
 
     def deserialize_json_relations!(hash)
-      if relations = serialization_options[:relation]
-        attrs = {}
-        relations.each do |attr, relation|
-          hash_val = hash.delete(attr.to_s)
-          attrs[attr.to_s] = get_constant(relation).new.from_json(hash_val.to_json) if hash_val
-        end
-        self.attributes = attrs
+      return unless relations = serialization_options[:relation]
+
+      attrs = {}
+      relations.each do |attr, relation|
+        hash_val = hash.delete(attr.to_s)
+        attrs[attr.to_s] = get_constant(relation).new.from_json(hash_val.to_json) if hash_val
       end
+      self.attributes = attrs
     end
 
     def json_key(attr)
@@ -204,11 +210,11 @@ module IMS::LTI::Models
       end
     end
 
-    def self.attributes=(attribs)
-      @attributes = attribs
+    class << self
+      attr_writer :attributes
     end
 
-    def self.serialization_options()
+    def self.serialization_options
       @serialization_options ||= {}
       if name == "IMS::LTI::Models::LTIModel"
         @serialization_options

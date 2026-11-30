@@ -8,7 +8,7 @@ module IMS::LTI::Models
     TOOL_SETTING_CONTAINER_CONTEXT = "http://purl.imsglobal.org/ctx/lti/v2/ToolSettings"
 
     def initialize(opts = {})
-      super(opts)
+      super
       self.context = TOOL_SETTING_CONTAINER_CONTEXT
     end
   end

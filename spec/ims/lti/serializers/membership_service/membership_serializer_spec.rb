@@ -5,7 +5,7 @@ require "spec_helper"
 module IMS::LTI::Serializers::MembershipService
   describe MembershipSerializer do
     it "serializes the right set of attributes" do
-      expected_attributes = [:id, :status, :role, :member]
+      expected_attributes = %i[id status role member]
       expect(MembershipSerializer.attributes).to match_array expected_attributes
     end
 

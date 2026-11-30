@@ -12,7 +12,7 @@ module IMS::LTI::Models::Messages
     MESSAGE_TYPE = "ToolProxyRegistrationRequest"
 
     def initialize(attrs = {})
-      super(attrs)
+      super
       self.lti_message_type = MESSAGE_TYPE
     end
 

@@ -4,20 +4,19 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe LISMembershipContainer do
+    let(:serializable) do
+      FakeSerializable.new
+    end
+    let(:container) do
+      LISMembershipContainer.new({
+                                   id: 1,
+                                   membership_subject: serializable
+                                 })
+    end
+
     it "includes IMS::LTI::Models::Serializable" do
       includes = LISMembershipContainer.ancestors.select { |o| o.class == Module }
       expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
-    end
-
-    let(:container) do
-      container = LISMembershipContainer.new({
-                                               id: 1,
-                                               membership_subject: serializable
-                                             })
-    end
-
-    let(:serializable) do
-      FakeSerializable.new
     end
 
     describe "#initialize" do

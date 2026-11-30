@@ -5,7 +5,7 @@ module IMS::LTI::Models::MembershipService
     attr_reader :context, :type, :id
 
     def initialize(opts = {})
-      super(opts)
+      super
       @id = opts[:id]
       @context = "http://purl.imsglobal.org/ctx/lis/v2/MembershipContainer"
       @type = "LISMembershipContainer"

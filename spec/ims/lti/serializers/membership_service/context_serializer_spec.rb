@@ -5,7 +5,7 @@ require "spec_helper"
 module IMS::LTI::Serializers::MembershipService
   describe ContextSerializer do
     it "serializes the right set of attributes" do
-      expected_attributes = [:id, :name, :type, :context_id, :membership]
+      expected_attributes = %i[id name type context_id membership]
       expect(ContextSerializer.attributes).to match_array expected_attributes
     end
 

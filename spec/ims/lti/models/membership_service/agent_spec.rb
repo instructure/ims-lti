@@ -4,13 +4,13 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Agent do
+    let(:agent) do
+      Agent.new({ id: 1 })
+    end
+
     it "includes IMS::LTI::Models::Serializable" do
       includes = Agent.ancestors.select { |o| o.class == Module }
       expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
-    end
-
-    let(:agent) do
-      agent = Agent.new({ id: 1 })
     end
 
     describe "#initialize" do

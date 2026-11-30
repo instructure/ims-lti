@@ -142,7 +142,7 @@ module IMS::LTI::Serializers
 
     describe ".attributes" do
       it "returns a list of configured attributes" do
-        attributes = [:field1, :field2, :field3, :field4, :field5, :field6, :field7, :field8]
+        attributes = %i[field1 field2 field3 field4 field5 field6 field7 field8]
         expect(Serializer.attributes).to match_array(attributes)
       end
     end

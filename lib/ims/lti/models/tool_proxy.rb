@@ -12,7 +12,7 @@ module IMS::LTI::Models
 
     def initialize(attr = {})
       @context = ["http://purl.imsglobal.org/ctx/lti/v2/ToolProxy"]
-      super(attr)
+      super
       @type = "ToolProxy"
     end
 

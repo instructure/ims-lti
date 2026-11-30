@@ -54,7 +54,7 @@ module IMS::LTI::Models
 
       it "must return false when the reregistration capability is not present" do
         subject.capability_offered = %w[foo bar baz]
-        expect(subject).to_not be_reregistration_capable
+        expect(subject).not_to be_reregistration_capable
       end
     end
   end

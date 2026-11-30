@@ -7,7 +7,7 @@ module IMS::LTI::Models::Messages
     MESSAGE_TYPE = "ContentItemSelection"
 
     def initialize(attrs = {})
-      super(attrs)
+      super
       self.lti_message_type = MESSAGE_TYPE
     end
 
@@ -22,7 +22,7 @@ module IMS::LTI::Models::Messages
 
     def parameters
       if content_items
-        params = self.class.send("parameters")
+        params = self.class.send(:parameters)
         params.delete("content_items")
         collect_attributes(params).merge({ "content_items" => IMS::LTI::Models::ContentItemContainer.new(graph: content_items).to_json })
       else

@@ -6,7 +6,7 @@ module IMS::LTI::Models
   class Foo
     include IMS::LTI::Models::Serializable
 
-    attr :field1
+    attr_reader :field1
 
     def initialize(opts = {})
       @field1 = opts[:field1] || 1

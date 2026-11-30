@@ -1,4 +1,3 @@
-# coding: utf-8
 # frozen_string_literal: true
 
 # lib = File.expand_path('../lib', __FILE__)
@@ -25,8 +24,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "builder", "~> 3.2"
   spec.add_dependency "faraday", "< 3.0"
   spec.add_dependency "json-jwt", "~> 1.17"
-  spec.add_dependency "simple_oauth", ">= 0.3.1", "< 2.0"
   spec.add_dependency "rexml"
+  spec.add_dependency "simple_oauth", ">= 0.3.1", "< 2.0"
 
   spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency "rspec", "~> 3.2"

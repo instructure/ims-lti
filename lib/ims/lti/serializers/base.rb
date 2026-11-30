@@ -19,10 +19,10 @@ module IMS::LTI::Serializers
 
       def options_for_attribute(attribute)
         options = {}
-        options[:optional] = @optionals.include?(attribute) ? true : false
+        options[:optional] = @optionals.include?(attribute) || false
         options[:key] = @keys[attribute]
-        options[:has_serializable] = @serializables.include?(attribute) ? true : false
-        options[:has_list_of_serializables] = @serializable_lists.include?(attribute) ? true : false
+        options[:has_serializable] = @serializables.include?(attribute) || false
+        options[:has_list_of_serializables] = @serializable_lists.include?(attribute) || false
         options
       end
 
@@ -40,9 +40,8 @@ module IMS::LTI::Serializers
       end
 
       def serializables(hash)
-        hash.reduce({}) do |memo, (k, v)|
+        hash.each_with_object({}) do |(k, v), memo|
           memo[k] = @serializables.include?(k) ? serialize_serializable(v) : v
-          memo
         end
       end
 
@@ -53,9 +52,8 @@ module IMS::LTI::Serializers
       end
 
       def serializable_lists(hash)
-        hash.reduce({}) do |memo, (k, v)|
+        hash.each_with_object({}) do |(k, v), memo|
           memo[k] = @serializable_lists.include?(k) ? serialize_serializable_list(v) : v
-          memo
         end
       end
 
@@ -66,10 +64,9 @@ module IMS::LTI::Serializers
       end
 
       def keys(hash)
-        hash.reduce({}) do |memo, (k, v)|
+        hash.each_with_object({}) do |(k, v), memo|
           key = @keys.include?(k) ? @keys[k] : k
           memo[key] = v
-          memo
         end
       end
     end
@@ -115,11 +112,9 @@ module IMS::LTI::Serializers
       @filter.options_for_attribute(attribute)
     end
 
-    def self.attributes
-      @attributes
+    class << self
+      attr_reader :attributes
     end
-
-    private
 
     def self.base_hash(obj)
       h = {}

@@ -25,12 +25,12 @@ module IMS::LTI::Models::Messages
     end
 
     it "returns optional param names" do
-      expect(described_class.optional_params).to eq [:content_items,
-                                                     :data,
-                                                     :lti_msg,
-                                                     :lti_log,
-                                                     :lti_errormsg,
-                                                     :lti_errorlog]
+      expect(described_class.optional_params).to eq %i[content_items
+                                                       data
+                                                       lti_msg
+                                                       lti_log
+                                                       lti_errormsg
+                                                       lti_errorlog]
     end
 
     describe "#content_items=" do

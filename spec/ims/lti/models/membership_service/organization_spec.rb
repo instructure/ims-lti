@@ -4,11 +4,9 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Organization do
-    it "includes IMS::LTI::Models::Serializable" do
-      includes = Organization.ancestors.select { |o| o.class == Module }
-      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
+    let(:list_of_serializables) do
+      FakeListOfSerializables.new
     end
-
     let(:org) do
       Organization.new({
                          id: 1,
@@ -17,8 +15,9 @@ module IMS::LTI::Models::MembershipService
                        })
     end
 
-    let(:list_of_serializables) do
-      FakeListOfSerializables.new
+    it "includes IMS::LTI::Models::Serializable" do
+      includes = Organization.ancestors.select { |o| o.class == Module }
+      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
     end
 
     describe "#initialize" do

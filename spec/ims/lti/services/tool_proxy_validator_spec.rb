@@ -12,7 +12,7 @@ module IMS::LTI::Services
     end
     let(:faraday) { double }
 
-    before(:each) do
+    before do
       allow(Faraday).to receive(:new) { faraday }
     end
 
@@ -32,7 +32,7 @@ module IMS::LTI::Services
       end
 
       it "memoizes the tool_consumer_profile" do
-        subject.instance_variable_set(:"@tool_consumer_profile", 5)
+        subject.instance_variable_set(:@tool_consumer_profile, 5)
         expect(subject.tool_consumer_profile).to eq 5
       end
     end
@@ -207,7 +207,7 @@ module IMS::LTI::Services
         expect(subject.invalid_security_contract).to be_empty
       end
 
-      it 'requires  split secret for "Security.splitSecret" capability' do
+      it 'requires split secret for "Security.splitSecret" capability' do
         tool_proxy.enabled_capability = ["Security.splitSecret"]
 
         expect(subject.invalid_security_contract).to eq(
@@ -260,8 +260,8 @@ module IMS::LTI::Services
       it "returns the invalid algorithms" do
         tool_consumer_profile.security_profile = [security_profile2]
         security_profile3 = IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test2",
-                                                                  digest_algorithm: [
-                                                                    "HS256", "ENC123"
+                                                                  digest_algorithm: %w[
+                                                                    HS256 ENC123
                                                                   ])
         tool_proxy.tool_profile.security_profile = [security_profile3]
         expect(tp_validator.invalid_security_profiles).to eq [{ name: "test2", algorithms: ["ENC123"] }]

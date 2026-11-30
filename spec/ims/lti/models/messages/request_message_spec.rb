@@ -5,15 +5,15 @@ require "spec_helper"
 module IMS::LTI::Models::Messages
   describe RequestMessage do
     it "returns recommended param names" do
-      expect(described_class.recommended_params).to eq [:user_id,
-                                                        :roles,
-                                                        :launch_presentation_document_target,
-                                                        :launch_presentation_width,
-                                                        :launch_presentation_height]
+      expect(described_class.recommended_params).to eq %i[user_id
+                                                          roles
+                                                          launch_presentation_document_target
+                                                          launch_presentation_width
+                                                          launch_presentation_height]
     end
 
     it "returns optional param names" do
-      expect(described_class.optional_params).to eq [:launch_presentation_locale, :launch_presentation_css_url]
+      expect(described_class.optional_params).to eq %i[launch_presentation_locale launch_presentation_css_url]
     end
 
     it "returns deprecated param names" do

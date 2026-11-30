@@ -57,26 +57,23 @@ module IMS::LTI::Services
     private
 
     def valid_jwt?
-      begin
-        jwt = JSON::JWT.decode(message.jwt, @secret)
-        aud1 = Addressable::URI.parse(jwt["aud"])
-        aud2 = Addressable::URI.parse(launch_url)
-        [aud1, aud2].each { |aud| aud.fragment = "" }
-        aud1.normalize == aud2.normalize
-      rescue JSON::JWS::VerificationFailed
-        false
-      end
+      jwt = JSON::JWT.decode(message.jwt, @secret)
+      aud1 = Addressable::URI.parse(jwt["aud"])
+      aud2 = Addressable::URI.parse(launch_url)
+      [aud1, aud2].each { |aud| aud.fragment = "" }
+      aud1.normalize == aud2.normalize
+    rescue JSON::JWS::VerificationFailed
+      false
     end
 
     def parse_params(params)
-      params.inject([{}, {}]) do |array, (k, v)|
+      params.each_with_object([{}, {}]) do |(k, v), array|
         attr = k.to_s.sub("oauth_", "").to_sym
         if SimpleOAuth::Header::ATTRIBUTE_KEYS.include?(attr)
           array[0][attr] = v
         else
           array[1][k.to_sym] = v
         end
-        array
       end
     end
   end

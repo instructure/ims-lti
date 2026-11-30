@@ -19,7 +19,7 @@ module IMS::LTI::Models
     def initialize(attr = {})
       @context = [CONTEXT]
       @type = TYPE
-      super(attr)
+      super
     end
 
     def services_offered

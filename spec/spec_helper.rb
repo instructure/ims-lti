@@ -8,7 +8,7 @@ require "serializable_helpers"
 require "simple_oauth"
 
 def fixture(*file)
-  File.new(File.join(File.expand_path("../fixtures", __FILE__), *file))
+  File.new(File.join(File.expand_path("fixtures", __dir__), *file))
 end
 
 RSpec.configure do |config|

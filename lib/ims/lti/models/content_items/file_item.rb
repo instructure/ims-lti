@@ -8,7 +8,7 @@ module IMS::LTI::Models::ContentItems
     TYPE = "FileItem"
 
     def initialize(attributes = {})
-      super(attributes)
+      super
       self.type = TYPE
     end
   end

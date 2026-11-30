@@ -4,11 +4,9 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Page do
-    it "includes IMS::LTI::Models::Serializable" do
-      includes = Page.ancestors.select { |o| o.class == Module }
-      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
+    let(:serializable) do
+      FakeSerializable.new
     end
-
     let(:page) do
       Page.new({
                  id: 1,
@@ -18,8 +16,9 @@ module IMS::LTI::Models::MembershipService
                })
     end
 
-    let(:serializable) do
-      FakeSerializable.new
+    it "includes IMS::LTI::Models::Serializable" do
+      includes = Page.ancestors.select { |o| o.class == Module }
+      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
     end
 
     describe "#initialize" do

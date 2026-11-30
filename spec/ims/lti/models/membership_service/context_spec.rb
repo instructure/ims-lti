@@ -4,22 +4,21 @@ require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Context do
+    let(:list_of_serializables) do
+      FakeListOfSerializables.new
+    end
+    let(:context) do
+      Context.new({
+                    id: 1,
+                    membership: list_of_serializables,
+                    name: "My Context",
+                    context_id: 1
+                  })
+    end
+
     it "includes IMS::LTI::Models::Serializable" do
       includes = Context.ancestors.select { |o| o.class == Module }
       expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
-    end
-
-    let(:context) do
-      context = Context.new({
-                              id: 1,
-                              membership: list_of_serializables,
-                              name: "My Context",
-                              context_id: 1
-                            })
-    end
-
-    let(:list_of_serializables) do
-      FakeListOfSerializables.new
     end
 
     describe "#initialize" do
