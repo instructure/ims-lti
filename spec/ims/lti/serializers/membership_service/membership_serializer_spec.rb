@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Serializers::MembershipService
   describe MembershipSerializer do
     it "serializes the right set of attributes" do

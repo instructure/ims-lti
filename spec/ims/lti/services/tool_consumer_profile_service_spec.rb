@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Services
   describe ToolConsumerProfileService do
     let(:tcp) { IMS::LTI::Models::ToolConsumerProfile.new(capability_offered: %w[User.name User.email]) }

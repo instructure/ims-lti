@@ -11,6 +11,11 @@ Naming/ConstantName:
 
 RSpec/NamedSubject:
   Enabled: false
+RSpec/SpecFilePathFormat:
+  CustomTransform:
+    OAuth2Client: oauth2_client
+RSpec/SubjectStub:
+  Enabled: false
 
 Style/ClassAndModuleChildren:
   Enabled: false

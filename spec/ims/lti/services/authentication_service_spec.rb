@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Services
   RSpec::Matchers.define :an_assertion_containing do |x|
     match do |actual|

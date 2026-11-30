@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models
   describe ProductFamily do
     it "serializes to JSON" do

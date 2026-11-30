@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::Messages
   describe RegistrationRequest do
     it "inherits parameters from $Message" do

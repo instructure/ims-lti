@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::Messages
   describe RequestMessage do
     it "returns recommended param names" do

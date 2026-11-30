@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::MembershipService
   describe LISPerson do
     let(:lis_person_params) do

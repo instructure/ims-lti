@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Services
   describe ToolProxyRegistrationService do
     let(:reg_key) { "reg_key" }

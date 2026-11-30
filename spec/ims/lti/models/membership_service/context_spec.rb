@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::MembershipService
   describe Context do
     let(:list_of_serializables) do

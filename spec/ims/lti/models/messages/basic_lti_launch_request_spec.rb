@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::Messages
   describe BasicLTILaunchRequest do
     it "should have a default value for lti_message_type" do

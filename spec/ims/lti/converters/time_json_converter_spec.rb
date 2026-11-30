@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Converters
   describe TimeJSONConverter do
     it "parses a ruby date time to a string" do

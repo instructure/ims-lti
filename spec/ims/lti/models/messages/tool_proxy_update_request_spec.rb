@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::Messages
   describe ToolProxyUpdateRequest do
     it "returns required param names" do

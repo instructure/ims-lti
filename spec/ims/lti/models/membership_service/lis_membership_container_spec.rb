@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::MembershipService
   describe LISMembershipContainer do
     let(:serializable) do
