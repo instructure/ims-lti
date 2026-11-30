@@ -1,13 +1,15 @@
-require 'spec_helper'
+# frozen_string_literal: true
+
+require "spec_helper"
 
 module IMS::LTI::Serializers::MembershipService
   describe PageSerializer do
-    it 'serializes the right set of attributes' do
-      expected_attributes = [:id, :type, :context, :differences, :next_page, :page_of]
+    it "serializes the right set of attributes" do
+      expected_attributes = %i[id type context differences next_page page_of]
       expect(PageSerializer.attributes).to match_array expected_attributes
     end
 
-    it 'has the right options set for the id attribute' do
+    it "has the right options set for the id attribute" do
       expected_options = {
         optional: false,
         key: :@id,
@@ -17,7 +19,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(PageSerializer.options_for_attribute(:id)).to eq expected_options
     end
 
-    it 'has the right options set for the type attribute' do
+    it "has the right options set for the type attribute" do
       expected_options = {
         optional: false,
         key: :@type,
@@ -27,7 +29,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(PageSerializer.options_for_attribute(:type)).to eq expected_options
     end
 
-    it 'has the right options set for the context attribute' do
+    it "has the right options set for the context attribute" do
       expected_options = {
         optional: false,
         key: :@context,
@@ -37,7 +39,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(PageSerializer.options_for_attribute(:context)).to eq expected_options
     end
 
-    it 'has the right options set for the differences attribute' do
+    it "has the right options set for the differences attribute" do
       expected_options = {
         optional: false,
         key: nil,
@@ -47,7 +49,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(PageSerializer.options_for_attribute(:differences)).to eq expected_options
     end
 
-    it 'has the right options set for the next_page attribute' do
+    it "has the right options set for the next_page attribute" do
       expected_options = {
         optional: false,
         key: :nextPage,
@@ -57,7 +59,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(PageSerializer.options_for_attribute(:next_page)).to eq expected_options
     end
 
-    it 'has the right options set for the page_of attribute' do
+    it "has the right options set for the page_of attribute" do
       expected_options = {
         optional: false,
         key: :pageOf,
@@ -66,7 +68,5 @@ module IMS::LTI::Serializers::MembershipService
       }
       expect(PageSerializer.options_for_attribute(:page_of)).to eq expected_options
     end
-
   end
 end
-

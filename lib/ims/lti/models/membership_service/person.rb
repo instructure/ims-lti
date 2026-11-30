@@ -1,9 +1,11 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::MembershipService
   class Person < Agent
     attr_reader :family_name, :name, :img, :given_name
 
-    def initialize(opts={})
-      super(opts)
+    def initialize(opts = {})
+      super
       @family_name = opts[:family_name]
       @name = opts[:name]
       @img = opts[:img]

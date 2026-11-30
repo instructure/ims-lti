@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Serializers
   class Base
     class Filter
@@ -8,7 +10,7 @@ module IMS::LTI::Serializers
         @serializable_lists = Set.new
       end
 
-      def add_filter(name, opts={})
+      def add_filter(name, opts = {})
         @optionals.add(name) if opts[:optional]
         @keys[name] = opts[:key] if opts[:key]
         @serializables.add(name) if opts[:serializable]
@@ -17,10 +19,10 @@ module IMS::LTI::Serializers
 
       def options_for_attribute(attribute)
         options = {}
-        options[:optional] = @optionals.include?(attribute) ? true : false
+        options[:optional] = @optionals.include?(attribute) || false
         options[:key] = @keys[attribute]
-        options[:has_serializable] = @serializables.include?(attribute) ? true : false
-        options[:has_list_of_serializables] = @serializable_lists.include?(attribute) ? true : false
+        options[:has_serializable] = @serializables.include?(attribute) || false
+        options[:has_list_of_serializables] = @serializable_lists.include?(attribute) || false
         options
       end
 
@@ -32,39 +34,39 @@ module IMS::LTI::Serializers
       end
 
       private
+
       def optionals(hash)
         hash.reject { |k, v| @optionals.include?(k) && v.nil? }
       end
 
       def serializables(hash)
-        hash.reduce({}) do |memo, (k, v)|
+        hash.each_with_object({}) do |(k, v), memo|
           memo[k] = @serializables.include?(k) ? serialize_serializable(v) : v
-          memo
         end
       end
 
       def serialize_serializable(serializable)
         return if serializable.nil?
+
         serializable.as_json
       end
 
       def serializable_lists(hash)
-        hash.reduce({}) do |memo, (k, v)|
+        hash.each_with_object({}) do |(k, v), memo|
           memo[k] = @serializable_lists.include?(k) ? serialize_serializable_list(v) : v
-          memo
         end
       end
 
       def serialize_serializable_list(list)
         return if list.nil?
+
         list.map(&:as_json)
       end
 
       def keys(hash)
-        hash.reduce({}) do |memo, (k, v)|
+        hash.each_with_object({}) do |(k, v), memo|
           key = @keys.include?(k) ? @keys[k] : k
           memo[key] = v
-          memo
         end
       end
     end
@@ -73,11 +75,12 @@ module IMS::LTI::Serializers
     @attributes = Set.new
 
     def self.inherited(subclass)
+      super
       subclass.instance_variable_set(:@filter, Filter.new)
       subclass.instance_variable_set(:@attributes, Set.new)
     end
 
-    def self.set_attribute(name, opts={})
+    def self.set_attribute(name, opts = {})
       @attributes.add(name)
       @filter.add_filter(name, opts)
     end
@@ -86,13 +89,13 @@ module IMS::LTI::Serializers
       names.each { |name| set_attribute(name) }
     end
 
-    def self.has_serializable(name, opts={})
+    def self.has_serializable(name, opts = {}) # rubocop:disable Naming/PredicatePrefix
       opts[:serializable] = true
       opts[:list_of_serializables] = false
       set_attribute(name, opts)
     end
 
-    def self.has_list_of_serializables(name, opts={})
+    def self.has_list_of_serializables(name, opts = {}) # rubocop:disable Naming/PredicatePrefix
       opts[:list_of_serializables] = true
       opts[:serializable] = false
       set_attribute(name, opts)
@@ -110,11 +113,9 @@ module IMS::LTI::Serializers
       @filter.options_for_attribute(attribute)
     end
 
-    def self.attributes
-      @attributes
+    class << self
+      attr_reader :attributes
     end
-
-    private
 
     def self.base_hash(obj)
       h = {}

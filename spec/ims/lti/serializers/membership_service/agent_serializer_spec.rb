@@ -1,13 +1,15 @@
-require 'spec_helper'
+# frozen_string_literal: true
+
+require "spec_helper"
 
 module IMS::LTI::Serializers::MembershipService
   describe AgentSerializer do
-    it 'serializes the right set of attributes' do
+    it "serializes the right set of attributes" do
       expected_attributes = [:id]
       expect(AgentSerializer.attributes).to match_array expected_attributes
     end
 
-    it 'has the right options set for the id attribute' do
+    it "has the right options set for the id attribute" do
       expected_options = {
         optional: false,
         key: :@id,
@@ -18,4 +20,3 @@ module IMS::LTI::Serializers::MembershipService
     end
   end
 end
-

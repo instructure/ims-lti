@@ -1,6 +1,7 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Services
   class ToolProxyValidator
-
     attr_reader :tool_proxy
 
     def initialize(tool_proxy)
@@ -21,6 +22,7 @@ module IMS::LTI::Services
       if tool_proxy.tool_consumer_profile != tcp.id
         raise IMS::LTI::Errors::InvalidToolConsumerProfile, "Tool Consumer Profile @id doesn't match the Tool Proxy"
       end
+
       @tool_consumer_profile = tcp
     end
 
@@ -31,15 +33,15 @@ module IMS::LTI::Services
     def invalid_services
       services = tool_proxy.security_contract.services
       services_used = services.each_with_object({}) do |s, hash|
-        hash[s.service.split('#').last.strip] = s.actions
+        hash[s.service.split("#").last.strip] = s.actions
         hash
       end
       services_offered = tool_consumer_profile.services_offered.each_with_object({}) do |s, hash|
-        hash[s.id.split(':').last.split('#').last.strip] = s.actions
+        hash[s.id.split(":").last.split("#").last.strip] = s.actions
         hash
       end
-      invalid_services = services_used.each_with_object({}) do |(id, actions), hash|
-        if services_offered.keys.include?(id)
+      services_used.each_with_object({}) do |(id, actions), hash|
+        if services_offered.key?(id)
           actions_used = normalize_strings(*services_offered[id])
           actions_offered = normalize_strings(*actions)
           invalid_actions = actions_offered - actions_used
@@ -49,17 +51,19 @@ module IMS::LTI::Services
         end
         hash
       end
-      invalid_services
     end
 
     def invalid_message_handlers
       ret_val = {}
       tool_profile = tool_proxy.tool_profile
-      #singleton_message_handlers = tool_profile.messages
+      # singleton_message_handlers = tool_profile.messages
       invalid_rhs = validate_resource_handlers(tool_profile.resource_handlers)
       ret_val[:resource_handlers] = invalid_rhs unless invalid_rhs.empty?
       invalid_singleton_message_handlers = validate_singleton_message_handlers(tool_profile.messages)
-      ret_val[:singleton_message_handlers] = invalid_singleton_message_handlers unless invalid_singleton_message_handlers.empty?
+      unless invalid_singleton_message_handlers.empty?
+        ret_val[:singleton_message_handlers] =
+          invalid_singleton_message_handlers
+      end
       ret_val
     end
 
@@ -70,9 +74,11 @@ module IMS::LTI::Services
     def invalid_security_contract
       ret_val = {}
 
-      is_split_secret_capable = tool_proxy.enabled_capabilities.include?('Security.splitSecret')
-      has_shared_secret = tool_proxy.security_contract.shared_secret != nil && !tool_proxy.security_contract.shared_secret.empty?
-      has_split_secret = tool_proxy.security_contract.tp_half_shared_secret != nil && !tool_proxy.security_contract.tp_half_shared_secret.empty?
+      is_split_secret_capable = tool_proxy.enabled_capabilities.include?("Security.splitSecret")
+      has_shared_secret = !tool_proxy.security_contract.shared_secret.nil? &&
+                          !tool_proxy.security_contract.shared_secret.empty?
+      has_split_secret = !tool_proxy.security_contract.tp_half_shared_secret.nil? &&
+                         !tool_proxy.security_contract.tp_half_shared_secret.empty?
 
       if is_split_secret_capable
         ret_val[:missing_secret] = :tp_half_shared_secret unless has_split_secret
@@ -87,7 +93,7 @@ module IMS::LTI::Services
 
     def invalid_security_profiles
       security_profiles = tool_proxy.tool_profile.security_profiles
-      array = security_profiles.each_with_object([]) do |sp, array|
+      security_profiles.each_with_object([]) do |sp, array|
         tcp_sp = tool_consumer_profile.security_profile_by_name(security_profile_name: sp.security_profile_name)
         if tcp_sp
           supported_algorithms = sp.digest_algorithms & tcp_sp.digest_algorithms
@@ -99,7 +105,6 @@ module IMS::LTI::Services
           array << { name: sp.security_profile_name }
         end
       end
-      array
     end
 
     def errors
@@ -120,8 +125,7 @@ module IMS::LTI::Services
 
     def normalize_strings(string, *strings)
       strings.push(string)
-      normalized = strings.map {|s| s.upcase.strip}
-      normalized
+      strings.map { |s| s.upcase.strip }
     end
 
     def validate_message_handlers(message_handlers)
@@ -129,7 +133,7 @@ module IMS::LTI::Services
         invalid_capabilities = mh.enabled_capabilities - capabilities_offered
         invalid_parameters = validate_parameters(mh.parameters)
         if !invalid_parameters.empty? || !invalid_capabilities.empty?
-          hash = { message_type: mh.message_type, }
+          hash = { message_type: mh.message_type }
           hash[:invalid_capabilities] = invalid_capabilities unless invalid_capabilities.empty?
           hash[:invalid_parameters] = invalid_parameters unless invalid_parameters.empty?
           array << hash
@@ -140,9 +144,7 @@ module IMS::LTI::Services
 
     def validate_parameters(parameters)
       parameters.each_with_object([]) do |p, array|
-        if !p.fixed? && !capabilities_offered.include?(p.variable)
-          array << { name: p.name, variable: p.variable }
-        end
+        array << { name: p.name, variable: p.variable } if !p.fixed? && !capabilities_offered.include?(p.variable)
       end
     end
 
@@ -159,7 +161,7 @@ module IMS::LTI::Services
         invalid_mhs = validate_message_handlers(rh.messages)
         if !invalid_mhs.empty? || !invalid_message_types.empty?
           hash = {
-            code: rh.resource_type.code,
+            code: rh.resource_type.code
           }
           hash[:messages] = invalid_mhs unless invalid_mhs.empty?
           hash[:invalid_message_types] = invalid_message_types unless invalid_message_types.empty?
@@ -177,6 +179,5 @@ module IMS::LTI::Services
       hash[:invalid_message_types] = invalid_message_types unless invalid_message_types.empty?
       hash
     end
-
   end
 end

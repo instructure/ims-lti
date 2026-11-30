@@ -1,27 +1,28 @@
-require 'spec_helper'
+# frozen_string_literal: true
+
+require "spec_helper"
 
 module IMS::LTI::Models::MembershipService
   describe Membership do
-    it 'includes IMS::LTI::Models::Serializable' do
-      includes = Membership.ancestors.select { |o| o.class == Module }
-      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
-    end
-
-    let(:membership) do
-      membership = Membership.new({
-        id: 1,
-        status: 2,
-        member: serializable,
-        role: 4
-      })
-    end
-
     let(:serializable) do
       FakeSerializable.new
     end
+    let(:membership) do
+      Membership.new({
+                       id: 1,
+                       status: 2,
+                       member: serializable,
+                       role: 4
+                     })
+    end
 
-    describe '#initialize' do
-      it 'initializes properly' do
+    it "includes IMS::LTI::Models::Serializable" do
+      includes = Membership.ancestors.select { |o| o.instance_of?(Module) }
+      expect(includes.include?(IMS::LTI::Models::Serializable)).to be true
+    end
+
+    describe "#initialize" do
+      it "initializes properly" do
         expect(membership.id).to eq 1
         expect(membership.status).to eq 2
         expect(membership.member).to eq serializable
@@ -29,8 +30,8 @@ module IMS::LTI::Models::MembershipService
       end
     end
 
-    describe '#as_json' do
-      it 'serializes' do
+    describe "#as_json" do
+      it "serializes" do
         hash = membership.as_json
         expect(hash.fetch(:@id)).to eq 1
         expect(hash.fetch(:status)).to eq 2

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class FakeSerializable
   def as_json
     {}
@@ -13,4 +15,3 @@ class FakeListOfSerializables
     []
   end
 end
-

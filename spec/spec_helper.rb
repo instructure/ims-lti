@@ -1,12 +1,14 @@
-require 'ims/lti'
-require 'ims/lis'
-require 'time'
-require 'timecop'
-require 'serializable_helpers'
-require 'simple_oauth'
+# frozen_string_literal: true
+
+require "ims/lti"
+require "ims/lis"
+require "time"
+require "timecop"
+require "serializable_helpers"
+require "simple_oauth"
 
 def fixture(*file)
-  File.new(File.join(File.expand_path("../fixtures", __FILE__), *file))
+  File.new(File.join(File.expand_path("fixtures", __dir__), *file))
 end
 
 RSpec.configure do |config|
@@ -17,5 +19,5 @@ RSpec.configure do |config|
   # order dependency and want to debug it, you can fix the order by providing
   # the seed, which is printed after each run.
   #     --seed 1234
-  config.order = 'random'
+  config.order = "random"
 end

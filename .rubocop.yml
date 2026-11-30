@@ -1,0 +1,18 @@
+inherit_gem:
+  rubocop-inst:
+  - rubocop.yml
+  - rubocop-rspec.yml
+
+plugins:
+  - rubocop-rake
+
+Naming/ConstantName:
+  Enabled: false
+
+RSpec/NamedSubject:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+Style/Documentation:
+  Enabled: false

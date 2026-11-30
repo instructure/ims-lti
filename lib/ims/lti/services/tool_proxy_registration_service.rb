@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Services
   class ToolProxyRegistrationService
     def initialize(registration_request)
@@ -17,7 +19,9 @@ module IMS::LTI::Services
     end
 
     def register_tool_proxy(tool_proxy, reregistration_confirm_url = nil, shared_secret = nil)
-      service = tool_consumer_profile.services_offered.find { |s| s.formats.include?('application/vnd.ims.lti.v2.toolproxy+json') && s.actions.include?('POST') }
+      service = tool_consumer_profile.services_offered.find do |s|
+        s.formats.include?("application/vnd.ims.lti.v2.toolproxy+json") && s.actions.include?("POST")
+      end
 
       SimpleOAuth::Header::ATTRIBUTE_KEYS << :body_hash unless SimpleOAuth::Header::ATTRIBUTE_KEYS.include? :body_hash
       tool_proxy_json = tool_proxy.to_json
@@ -32,24 +36,24 @@ module IMS::LTI::Services
       end
 
       conn = Faraday.new do |conn|
-        conn.request :oauth, {:consumer_key => consumer_key, :consumer_secret => consumer_secret, :body_hash => body_hash}
+        conn.request :oauth,
+                     { consumer_key:, consumer_secret:, body_hash: }
         conn.adapter :net_http
       end
 
       response = conn.post do |req|
         req.url service.endpoint
-        req.headers['Content-Type'] = 'application/vnd.ims.lti.v2.toolproxy+json'
-        req.headers['VND-IMS-CONFIRM-URL'] = reregistration_confirm_url if reregistration_confirm_url
+        req.headers["Content-Type"] = "application/vnd.ims.lti.v2.toolproxy+json"
+        req.headers["VND-IMS-CONFIRM-URL"] = reregistration_confirm_url if reregistration_confirm_url
         req.body = tool_proxy_json
       end
 
-      if response.status == 201 || (response.status == 200 && reregistration?)
-        IMS::LTI::Models::ToolProxy.new.from_json(tool_proxy.to_json).from_json(response.body)
-      else
+      unless response.status == 201 || (response.status == 200 && reregistration?)
         raise IMS::LTI::Errors::ToolProxyRegistrationError.new(response.status, response.body)
       end
-    end
 
+      IMS::LTI::Models::ToolProxy.new.from_json(tool_proxy.to_json).from_json(response.body)
+    end
 
     def remove_invalid_capabilities!(message_handler)
       {
@@ -62,7 +66,9 @@ module IMS::LTI::Services
 
     def remove_params!(message_handler)
       orig_parameters = message_handler.parameter || []
-      parameters = orig_parameters.select {|p| p.fixed? || tool_consumer_profile.capability_offered.include?(p.variable)}
+      parameters = orig_parameters.select do |p|
+        p.fixed? || tool_consumer_profile.capability_offered.include?(p.variable)
+      end
       message_handler.parameter = parameters
       orig_parameters - parameters
     end
@@ -78,7 +84,5 @@ module IMS::LTI::Services
     def reregistration?
       @registration_request.is_a?(IMS::LTI::Models::Messages::ToolProxyUpdateRequest)
     end
-
-
   end
 end
