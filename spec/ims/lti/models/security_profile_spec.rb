@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models
   describe SecurityProfile do
     it "has a security_profile_name attribute" do

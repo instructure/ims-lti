@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
 module IMS::LTI::Models
   describe ToolProfile do
     describe "#base_message_url" do

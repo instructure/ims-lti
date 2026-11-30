@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 class Serializer < IMS::LTI::Serializers::Base
   set_attributes :field1, :field2
   set_attribute :field3, key: :@field3

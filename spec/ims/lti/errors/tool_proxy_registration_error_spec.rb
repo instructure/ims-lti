@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Errors
   describe ToolProxyRegistrationError do
     it "sets the response_body attribute" do

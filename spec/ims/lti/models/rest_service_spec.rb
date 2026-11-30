@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models
   describe RestService do
     subject { RestService.new(endpoint: "http://example.com/endpoint", format: "my_format", action: "POST", id: "example.com:unique_id") }

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Models::Messages
   describe ContentItemSelection do
     let(:default_params) { { lti_version: "my_version" } }

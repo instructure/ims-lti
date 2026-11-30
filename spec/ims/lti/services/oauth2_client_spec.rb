@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 module IMS::LTI::Services
   describe OAuth2Client do
     let(:base_url) { "http://www.base.com" }
