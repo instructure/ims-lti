@@ -41,7 +41,7 @@ module IMS::LTI::Services
         hash
       end
       services_used.each_with_object({}) do |(id, actions), hash|
-        if services_offered.keys.include?(id)
+        if services_offered.key?(id)
           actions_used = normalize_strings(*services_offered[id])
           actions_offered = normalize_strings(*actions)
           invalid_actions = actions_offered - actions_used

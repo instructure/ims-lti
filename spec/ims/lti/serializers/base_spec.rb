@@ -93,22 +93,22 @@ module IMS::LTI::Serializers
 
         it "outputs non-optional fields" do
           expect(output.size).to eq 5
-          expect(output.key?(:field1)).to eq true
+          expect(output.key?(:field1)).to be true
           expect(output[:field1]).to be_nil
-          expect(output.key?(:field2)).to eq true
+          expect(output.key?(:field2)).to be true
           expect(output[:field2]).to be_nil
-          expect(output.key?(:@field3)).to eq true
+          expect(output.key?(:@field3)).to be true
           expect(output[:@field3]).to be_nil
-          expect(output.key?(:@field6)).to eq true
+          expect(output.key?(:@field6)).to be true
           expect(output[:@field6]).to be_nil
-          expect(output.key?(:field8)).to eq true
+          expect(output.key?(:field8)).to be true
           expect(output[:field8]).to be_nil
         end
 
         it "does not output optional fields" do
-          expect(output.key?(:field4)).to eq false
-          expect(output.key?(:@field5)).to eq false
-          expect(output.key?(:field7)).to eq false
+          expect(output.key?(:field4)).to be false
+          expect(output.key?(:@field5)).to be false
+          expect(output.key?(:field7)).to be false
         end
       end
     end

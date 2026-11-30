@@ -7,12 +7,12 @@ module IMS::LTI::Models
     describe "#fixed?" do
       it "returns true if the value is fixed" do
         subject.fixed = "my_fixed_value"
-        expect(subject.fixed?).to eq true
+        expect(subject.fixed?).to be true
       end
 
       it "returns false if the value is variable" do
         subject.variable = "my_variable"
-        expect(subject.fixed?).to eq false
+        expect(subject.fixed?).to be false
       end
     end
 

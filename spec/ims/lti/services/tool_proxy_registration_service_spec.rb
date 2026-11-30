@@ -57,8 +57,7 @@ module IMS::LTI::Services
       end
 
       it "merges the tool proxy with the tool proxy response" do
-        allow(response).to receive(:status).and_return(201)
-        allow(response).to receive(:body).and_return('{"tool_proxy_guid": "another_guid"}')
+        allow(response).to receive_messages(status: 201, body: '{"tool_proxy_guid": "another_guid"}')
         tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid: "a_guid")
 
         new_tp = subject.register_tool_proxy(tool_proxy)
@@ -69,15 +68,13 @@ module IMS::LTI::Services
       end
 
       it "throws an error if the response isn't 201" do
-        allow(response).to receive(:status).and_return(400)
-        allow(response).to receive(:body).and_return('{"error": "failed"}')
+        allow(response).to receive_messages(status: 400, body: '{"error": "failed"}')
         tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid: "a_guid")
         expect { subject.register_tool_proxy(tool_proxy) }.to raise_error(IMS::LTI::Errors::ToolProxyRegistrationError)
       end
 
       it "sets the code and body on the exception if the response is not 201" do
-        allow(response).to receive(:status).and_return(400)
-        allow(response).to receive(:body).and_return('{"error": "failed"}')
+        allow(response).to receive_messages(status: 400, body: '{"error": "failed"}')
         tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid: "a_guid")
         begin
           subject.register_tool_proxy(tool_proxy)
@@ -132,8 +129,7 @@ module IMS::LTI::Services
         end
 
         it "doesn't throw an error if the response is 200 and the message is ToolProxyReregistration" do
-          allow(response).to receive(:status).and_return(200)
-          allow(response).to receive(:body).and_return('{"tool_proxy_guid": "another_guid"}')
+          allow(response).to receive_messages(status: 200, body: '{"tool_proxy_guid": "another_guid"}')
           tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid: "a_guid")
 
           new_tp = subject.register_tool_proxy(tool_proxy)

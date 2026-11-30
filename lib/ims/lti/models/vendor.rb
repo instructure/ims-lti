@@ -18,11 +18,11 @@ module IMS::LTI::Models
     end
 
     def default_name
-      vendor_name && vendor_name.default_value
+      vendor_name&.default_value
     end
 
     def default_description
-      description && description.default_value
+      description&.default_value
     end
   end
 end

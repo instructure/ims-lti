@@ -17,8 +17,8 @@ module IMS::LTI::Models::MembershipService
     end
 
     it "includes IMS::LTI::Models::Serializable" do
-      includes = Context.ancestors.select { |o| o.class == Module }
-      expect(includes.include?(IMS::LTI::Models::Serializable)).to eq true
+      includes = Context.ancestors.select { |o| o.instance_of?(Module) }
+      expect(includes.include?(IMS::LTI::Models::Serializable)).to be true
     end
 
     describe "#initialize" do

@@ -3,7 +3,7 @@
 module IMS::LTI::Models
   module Serializable
     def as_json(opts = {})
-      class_name = self.class.name.gsub(/^IMS::LTI::Models/, "IMS::LTI::Serializers") + "Serializer"
+      class_name = "#{self.class.name.gsub(/^IMS::LTI::Models/, "IMS::LTI::Serializers")}Serializer"
       Object.const_get(class_name).as_json(self)
     end
 

@@ -146,9 +146,9 @@ module IMS::LTI::Models::Messages
           expect(params[:oauth_signature_method]).to eq "HMAC-SHA1"
           expect(params[:oauth_version]).to eq "1.0"
           expect(params[:custom_user_id]).to eq "user_id"
-          expect(params.key?(:oauth_signature)).to eq true
-          expect(params.key?(:oauth_timestamp)).to eq true
-          expect(params.key?(:oauth_nonce)).to eq true
+          expect(params.key?(:oauth_signature)).to be true
+          expect(params.key?(:oauth_timestamp)).to be true
+          expect(params.key?(:oauth_nonce)).to be true
         end
 
         it "only includes the counsumer key once" do

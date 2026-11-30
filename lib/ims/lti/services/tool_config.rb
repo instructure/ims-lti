@@ -96,12 +96,12 @@ module IMS::LTI::Services
       "blti" => "http://www.imsglobal.org/xsd/imsbasiclti_v1p0",
       "lticm" => "http://www.imsglobal.org/xsd/imslticm_v1p0",
       "lticp" => "http://www.imsglobal.org/xsd/imslticp_v1p0"
-    }
+    }.freeze
 
     # Parse tool configuration data out of the Common Cartridge LTI link XML
     def process_xml(xml)
       doc = REXML::Document.new xml
-      return unless root = REXML::XPath.first(doc, "xmlns:cartridge_basiclti_link")
+      return unless (root = REXML::XPath.first(doc, "xmlns:cartridge_basiclti_link"))
 
       @title = get_node_text(root, "blti:title")
       @description = get_node_text(root, "blti:description")
@@ -112,7 +112,7 @@ module IMS::LTI::Services
       @cartridge_bundle = get_node_att(root, "xmlns:cartridge_bundle", "identifierref")
       @cartridge_icon = get_node_att(root, "xmlns:cartridge_icon", "identifierref")
 
-      if vendor = REXML::XPath.first(root, "blti:vendor")
+      if (vendor = REXML::XPath.first(root, "blti:vendor"))
         @vendor_code = get_node_text(vendor, "lticp:code")
         @vendor_description = get_node_text(vendor, "lticp:description")
         @vendor_name = get_node_text(vendor, "lticp:name")
@@ -121,7 +121,7 @@ module IMS::LTI::Services
         @vendor_contact_name = get_node_text(vendor, "//lticp:contact/lticp:name")
       end
 
-      if custom = REXML::XPath.first(root, "blti:custom", LTI_NAMESPACES)
+      if (custom = REXML::XPath.first(root, "blti:custom", LTI_NAMESPACES))
         set_properties(@custom_params, custom)
       end
 
@@ -207,7 +207,7 @@ module IMS::LTI::Services
     private
 
     def get_node_text(node, path)
-      if val = REXML::XPath.first(node, path, LTI_NAMESPACES)
+      if (val = REXML::XPath.first(node, path, LTI_NAMESPACES))
         val.text
       else
         nil
@@ -215,7 +215,7 @@ module IMS::LTI::Services
     end
 
     def get_node_att(node, path, att)
-      if val = REXML::XPath.first(node, path, LTI_NAMESPACES)
+      if (val = REXML::XPath.first(node, path, LTI_NAMESPACES))
         val.attributes[att]
       else
         nil

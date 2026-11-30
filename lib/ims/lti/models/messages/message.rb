@@ -89,15 +89,15 @@ module IMS::LTI::Models::Messages
     EXTENSION_PREFIX = "ext_"
     CUSTOM_PREFIX = "custom_"
 
-    OAUTH_KEYS = :oauth_callback,
-                 :oauth_consumer_key,
-                 :oauth_nonce,
-                 :oauth_signature,
-                 :oauth_signature_method,
-                 :oauth_timestamp,
-                 :oauth_token,
-                 :oauth_verifier,
-                 :oauth_version
+    OAUTH_KEYS = %i[oauth_callback
+                    oauth_consumer_key
+                    oauth_nonce
+                    oauth_signature
+                    oauth_signature_method
+                    oauth_timestamp
+                    oauth_token
+                    oauth_verifier
+                    oauth_version].freeze
 
     attr_accessor :launch_url, :jwt, *OAUTH_KEYS
     attr_reader :message_authenticator, :unknown_params, :custom_params, :ext_params
@@ -106,7 +106,7 @@ module IMS::LTI::Models::Messages
 
     def self.generate(launch_params)
       params = launch_params.key?("jwt") ? parse_jwt(jwt: launch_params["jwt"]) : launch_params
-      klass = descendants.select { |d| d::MESSAGE_TYPE == params["lti_message_type"] }.first
+      klass = descendants.find { |d| params["lti_message_type"] == d::MESSAGE_TYPE }
       message = klass ? klass.new(params) : Message.new(params)
       message.jwt = launch_params["jwt"] if launch_params.key?("jwt")
       message
@@ -152,13 +152,13 @@ module IMS::LTI::Models::Messages
 
     def get_custom_params
       @custom_params.each_with_object({}) do |(k, v), hash|
-        hash[k.gsub(/\Acustom_/, "")] = v
+        hash[k.delete_prefix("custom_")] = v
       end
     end
 
     def get_ext_params
       @ext_params.each_with_object({}) do |(k, v), hash|
-        hash[k.gsub(/\Aext_/, "")] = v
+        hash[k.delete_prefix("ext_")] = v
       end
     end
 
@@ -205,7 +205,7 @@ module IMS::LTI::Models::Messages
     end
 
     def method_missing(meth, *args, &)
-      if match = /^(custom|ext)_([^=$]*)/.match(meth)
+      if (match = /^(custom|ext)_([^=$]*)/.match(meth))
         param_type, = match.captures
         param_hash = instance_variable_get(:"@#{param_type}_params")
         /=$/.match?(meth) ? param_hash[match.to_s] = args[0] : param_hash[match.to_s]

@@ -17,11 +17,11 @@ module IMS::LTI::Models
     end
 
     def default_name
-      service_owner_name && service_owner_name.default_value
+      service_owner_name&.default_value
     end
 
     def default_description
-      description && description.default_value
+      description&.default_value
     end
   end
 end

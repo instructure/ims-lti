@@ -6,7 +6,7 @@ module IMS::LTI::Models
     add_attribute :selector, relation: "IMS::LTI::Models::BaseUrlSelector"
 
     def default_message_url
-      if selector.nil? || (selector.applies_to && selector.applies_to.include?("MessageHandler"))
+      if selector.nil? || selector.applies_to&.include?("MessageHandler")
         secure_base_url || default_base_url || ""
       else
         ""

@@ -47,7 +47,7 @@ module IMS::LTI::Services
     private
 
     def access_token_request
-      @_access_token_request ||= begin
+      @access_token_request ||= begin
         assertion = JSON::JWT.new(
           iss:,
           sub:,

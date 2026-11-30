@@ -24,30 +24,30 @@ module IMS::LTI::Services
     describe "#valid" do
       it "returns true for a valid signature" do
         authenticator = MessageAuthenticator.new(launch_url, signed_params, secret)
-        expect(authenticator.valid_signature?).to eq true
+        expect(authenticator.valid_signature?).to be true
       end
 
       it "handles string keys for params" do
         signed_params["oauth_signature"] = signed_params.delete(:oauth_signature)
         authenticator = MessageAuthenticator.new(launch_url, signed_params, secret)
-        expect(authenticator.valid_signature?).to eq true
+        expect(authenticator.valid_signature?).to be true
       end
 
       it "returns false for an invalid signature" do
         invalid_sig_params = signed_params.merge(oauth_signature: "bad_sig")
         authenticator = MessageAuthenticator.new(launch_url, invalid_sig_params, secret)
-        expect(authenticator.valid_signature?).to eq false
+        expect(authenticator.valid_signature?).to be false
       end
 
       it "returns false for a missing signature" do
         signed_params.delete(:oauth_signature)
         authenticator = MessageAuthenticator.new(launch_url, signed_params, secret)
-        expect(authenticator.valid_signature?).to eq false
+        expect(authenticator.valid_signature?).to be false
       end
 
       it "returns false for a missing secret" do
         authenticator = MessageAuthenticator.new(launch_url, signed_params, nil)
-        expect(authenticator.valid_signature?).to eq false
+        expect(authenticator.valid_signature?).to be false
       end
 
       context "jwt" do
@@ -62,22 +62,22 @@ module IMS::LTI::Services
 
         it "validates a jwt message" do
           authenticator = MessageAuthenticator.new(launch_url, jwt_params, secret)
-          expect(authenticator.valid_signature?).to eq true
+          expect(authenticator.valid_signature?).to be true
         end
 
         it "returns false for a jwt with the wrong secret" do
           authenticator = MessageAuthenticator.new(launch_url, jwt_params, "bad_secret")
-          expect(authenticator.valid_signature?).to eq false
+          expect(authenticator.valid_signature?).to be false
         end
 
         it "is false if the launch urls do not match" do
           authenticator = MessageAuthenticator.new("http://invalid.com/launch", jwt_params, secret)
-          expect(authenticator.valid_signature?).to eq false
+          expect(authenticator.valid_signature?).to be false
         end
 
         it "ignores matching on the fragment" do
           authenticator = MessageAuthenticator.new("#{launch_url}#fragment", jwt_params, secret)
-          expect(authenticator.valid_signature?).to eq true
+          expect(authenticator.valid_signature?).to be true
         end
       end
     end

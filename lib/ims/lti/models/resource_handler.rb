@@ -9,11 +9,11 @@ module IMS::LTI::Models
     add_attribute :icon_info, relation: "IMS::LTI::Models::IconInfo"
 
     def default_name
-      resource_name && resource_name.default_value
+      resource_name&.default_value
     end
 
     def default_description
-      description && description.default_value
+      description&.default_value
     end
 
     def messages

@@ -311,37 +311,37 @@ module IMS::LTI::Services
 
     describe "#valid??" do
       it "returns true if the tool proxy is valid" do
-        expect(subject.valid?).to eq true
+        expect(subject.valid?).to be true
       end
 
       it "returns an error if the TCP doesn't offer the services the tool proxy uses" do
         tool_consumer_profile.service_offered = []
-        expect(subject.valid?).to be_falsey
+        expect(subject).not_to be_valid
       end
 
       it "returns an error if the message handlers are invalid" do
         mh = tool_proxy.tool_profile.resource_handlers.first.messages.first
         mh.parameter = mh.parameters << IMS::LTI::Models::Parameter.new(name: "invalid", variable: "invalid.variable")
-        expect(subject.valid?).to be_falsey
+        expect(subject).not_to be_valid
       end
 
       it "returns an error if the capabilities are invalid" do
         tool_consumer_profile.capability_offered = []
-        expect(subject.valid?).to be_falsey
+        expect(subject).not_to be_valid
       end
 
       it "returns an error if the security contract is invalid" do
         tp_half_secret = SecureRandom.hex(64)
         tool_proxy.enabled_capability = ["Security.splitSecret"]
         tool_proxy.security_contract.tp_half_shared_secret = tp_half_secret
-        expect(subject.valid?).to be_falsey
+        expect(subject).not_to be_valid
       end
 
       it "returns an error if the security profiles are invalid" do
         security_profile = IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test",
                                                                  digest_algorithm: "invalid")
         tool_proxy.tool_profile.security_profile = [security_profile]
-        expect(tp_validator.valid?).to be_falsey
+        expect(tp_validator).not_to be_valid
       end
     end
   end

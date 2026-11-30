@@ -16,7 +16,7 @@ module IMS::LTI::Models
     def self.add_attributes(attribute, *attrs)
       attrs.unshift(attribute)
       attrs -= attributes
-      return unless attrs.size > 0
+      return unless attrs.size.positive?
 
       self.attributes += attrs
       attr_accessor(attrs.shift, *attrs)
@@ -27,7 +27,7 @@ module IMS::LTI::Models
       keys = @serialization_options.keys + options.keys
       keys.each do |k|
         @serialization_options[k] ||= {}
-        if options.has_key?(k)
+        if options.key?(k)
           @serialization_options[k][attribute] =
             options[k]
         else
@@ -81,8 +81,8 @@ module IMS::LTI::Models
       serialization_attrs_for(:json_key).each { |attr| json_hash.delete(attr.to_s) }
       serialization_attrs_for(:relation).each do |attr|
         val = attributes[attr.to_s]
-        if val && val.is_a?(Array)
-          json_hash[json_key(attr)] = val.map { |v| v.as_json }
+        if val.is_a?(Array)
+          json_hash[json_key(attr)] = val.map(&:as_json)
         elsif val
           json_hash[json_key(attr)] = val.as_json
         end
@@ -140,7 +140,7 @@ module IMS::LTI::Models
 
     def to_json_conversions
       result = {}
-      if converters = serialization_options[:json_converter]
+      if (converters = serialization_options[:json_converter])
         converters.each do |attr, converter|
           value = attributes[attr.to_s]
           result[json_key(attr)] = get_constant(converter).to_json_value(value) if value
@@ -151,7 +151,7 @@ module IMS::LTI::Models
 
     def to_json_keys
       result = {}
-      if attrs = serialization_attrs_for(:json_key)
+      if (attrs = serialization_attrs_for(:json_key))
         conversion_attrs = serialization_attrs_for(:json_converter)
         relation_attrs = serialization_attrs_for(:relation)
         attrs.each do |attr|
@@ -165,17 +165,17 @@ module IMS::LTI::Models
     end
 
     def change_json_keys_to_attrs!(json_hash)
-      return unless attrs = serialization_attrs_for(:json_key)
+      return unless (attrs = serialization_attrs_for(:json_key))
 
       attrs.each do |attr|
         key = json_key(attr)
-        json_hash[attr.to_s] = json_hash.delete(key) if json_hash.has_key?(key)
+        json_hash[attr.to_s] = json_hash.delete(key) if json_hash.key?(key)
       end
     end
 
     def from_json_conversions(hash)
       result = {}
-      if converters = serialization_options[:json_converter]
+      if (converters = serialization_options[:json_converter])
         converters.each do |attr, converter|
           result[attr] = get_constant(converter).from_json_value(hash[attr.to_s]) if hash[attr.to_s]
         end
@@ -184,7 +184,7 @@ module IMS::LTI::Models
     end
 
     def deserialize_json_relations!(hash)
-      return unless relations = serialization_options[:relation]
+      return unless (relations = serialization_options[:relation])
 
       attrs = {}
       relations.each do |attr, relation|
@@ -195,7 +195,7 @@ module IMS::LTI::Models
     end
 
     def json_key(attr)
-      if json_keys = serialization_options[:json_key]
+      if (json_keys = serialization_options[:json_key])
         json_keys[attr] || attr
       else
         attr
@@ -221,7 +221,7 @@ module IMS::LTI::Models
       else
         opts = superclass.send(:serialization_options) || {}
         keys = opts.keys | @serialization_options.keys
-        keys.each_with_object({}) { |k, h| h[k] = (opts[k] || {}).merge(@serialization_options[k] || {}) }
+        keys.to_h { |k| [k, (opts[k] || {}).merge(@serialization_options[k] || {})] }
       end
     end
 
