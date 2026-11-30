@@ -4,7 +4,7 @@ module IMS::LTI::Models::Messages
   class ContentItemSelection < Message
     add_optional_params :content_items, :data, :lti_msg, :lti_log, :lti_errormsg, :lti_errorlog
 
-    MESSAGE_TYPE = 'ContentItemSelection'
+    MESSAGE_TYPE = "ContentItemSelection"
 
     def initialize(attrs = {})
       super(attrs)
@@ -23,8 +23,8 @@ module IMS::LTI::Models::Messages
     def parameters
       if content_items
         params = self.class.send("parameters")
-        params.delete('content_items')
-        collect_attributes(params).merge({ 'content_items' => IMS::LTI::Models::ContentItemContainer.new(graph: content_items).to_json })
+        params.delete("content_items")
+        collect_attributes(params).merge({ "content_items" => IMS::LTI::Models::ContentItemContainer.new(graph: content_items).to_json })
       else
         super
       end

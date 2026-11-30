@@ -1,24 +1,24 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
+require "spec_helper"
 
 module IMS::LTI::Models::Messages
   describe BasicLTILaunchRequest do
-    it 'should have a default value for lti_message_type' do
-      expect(subject.lti_message_type).to eq 'basic-lti-launch-request'
+    it "should have a default value for lti_message_type" do
+      expect(subject.lti_message_type).to eq "basic-lti-launch-request"
     end
 
     it "inherits parameters from $Message" do
-      subject.user_id = '123'
-      expect(subject.user_id).to eq '123'
-      expect(subject.post_params.keys).to include('user_id')
+      subject.user_id = "123"
+      expect(subject.user_id).to eq "123"
+      expect(subject.post_params.keys).to include("user_id")
     end
 
-    it 'returns required param names' do
+    it "returns required param names" do
       expect(described_class.required_params).to eq [:lti_message_type, :lti_version, :resource_link_id]
     end
 
-    it 'returns recommended param names' do
+    it "returns recommended param names" do
       expect(described_class.recommended_params).to eq [:user_id,
                                                         :roles,
                                                         :launch_presentation_document_target,
@@ -29,7 +29,7 @@ module IMS::LTI::Models::Messages
                                                         :tool_consumer_instance_guid]
     end
 
-    it 'returns optional param names' do
+    it "returns optional param names" do
       expect(described_class.optional_params).to eq [:launch_presentation_locale,
                                                      :launch_presentation_css_url,
                                                      :context_type,
@@ -40,7 +40,7 @@ module IMS::LTI::Models::Messages
                                                      :lis_result_sourcedid]
     end
 
-    it 'returns deprecated param names' do
+    it "returns deprecated param names" do
       expect(described_class.deprecated_params).to eq [:context_title,
                                                        :context_label,
                                                        :resource_link_title,

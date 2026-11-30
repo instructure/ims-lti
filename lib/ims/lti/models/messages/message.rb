@@ -6,35 +6,35 @@ module IMS::LTI::Models::Messages
 
     class << self
       def required_params
-        supers_params('@required_params') | (@required_params || [])
+        supers_params("@required_params") | (@required_params || [])
       end
 
       def add_required_params(param, *params)
-        add_params('@required_params', param, *params)
+        add_params("@required_params", param, *params)
       end
 
       def recommended_params
-        supers_params('@recommended_params') | (@recommended_params || [])
+        supers_params("@recommended_params") | (@recommended_params || [])
       end
 
       def add_recommended_params(param, *params)
-        add_params('@recommended_params', param, *params)
+        add_params("@recommended_params", param, *params)
       end
 
       def optional_params
-        supers_params('@optional_params') | (@optional_params || [])
+        supers_params("@optional_params") | (@optional_params || [])
       end
 
       def add_optional_params(param, *params)
-        add_params('@optional_params', param, *params)
+        add_params("@optional_params", param, *params)
       end
 
       def deprecated_params
-        supers_params('@deprecated_params') | (@deprecated_params || [])
+        supers_params("@deprecated_params") | (@deprecated_params || [])
       end
 
       def add_deprecated_params(param, *params)
-        add_params('@deprecated_params', param, *params)
+        add_params("@deprecated_params", param, *params)
       end
 
       def inherited(klass)
@@ -85,11 +85,11 @@ module IMS::LTI::Models::Messages
 
     MESSAGE_TYPE = "".freeze
 
-    LAUNCH_TARGET_IFRAME = 'iframe'
-    LAUNCH_TARGET_WINDOW = 'window'
+    LAUNCH_TARGET_IFRAME = "iframe"
+    LAUNCH_TARGET_WINDOW = "window"
 
-    EXTENSION_PREFIX = 'ext_'
-    CUSTOM_PREFIX = 'custom_'
+    EXTENSION_PREFIX = "ext_"
+    CUSTOM_PREFIX = "custom_"
 
     OAUTH_KEYS = :oauth_callback,
                  :oauth_consumer_key,
@@ -107,19 +107,19 @@ module IMS::LTI::Models::Messages
     add_required_params :lti_message_type, :lti_version
 
     def self.generate(launch_params)
-      params = launch_params.key?('jwt') ? parse_jwt(jwt: launch_params['jwt']) : launch_params
-      klass = self.descendants.select { |d| d::MESSAGE_TYPE == params['lti_message_type'] }.first
+      params = launch_params.key?("jwt") ? parse_jwt(jwt: launch_params["jwt"]) : launch_params
+      klass = self.descendants.select { |d| d::MESSAGE_TYPE == params["lti_message_type"] }.first
       message = klass ? klass.new(params) : Message.new(params)
-      message.jwt = launch_params['jwt'] if launch_params.key?('jwt')
+      message.jwt = launch_params["jwt"] if launch_params.key?("jwt")
       message
     end
 
     def self.parse_jwt(jwt:)
       decoded_jwt = JSON::JWT.decode(jwt, :skip_verification)
-      params = decoded_jwt['org.imsglobal.lti.message'] || {}
+      params = decoded_jwt["org.imsglobal.lti.message"] || {}
       custom = params.delete(:custom)
       custom.each { |k, v| params["custom_#{k}"] = v }
-      params['consumer_key'] = decoded_jwt[:sub]
+      params["consumer_key"] = decoded_jwt[:sub]
       ext = params.delete(:ext)
       ext.each { |k, v| params["ext_#{k}"] = v }
       params
@@ -148,16 +148,16 @@ module IMS::LTI::Models::Messages
 
     def add_custom_params(params)
       params.each { |k, v|
-        k.to_s.start_with?('custom_') ? @custom_params[k.to_s] = v : @custom_params["custom_#{k.to_s}"] = v
+        k.to_s.start_with?("custom_") ? @custom_params[k.to_s] = v : @custom_params["custom_#{k.to_s}"] = v
       }
     end
 
     def get_custom_params
-      @custom_params.inject({}) { |hash, (k, v)| hash[k.gsub(/\Acustom_/, '')] = v; hash }
+      @custom_params.inject({}) { |hash, (k, v)| hash[k.gsub(/\Acustom_/, "")] = v; hash }
     end
 
     def get_ext_params
-      @ext_params.inject({}) { |hash, (k, v)| hash[k.gsub(/\Aext_/, '')] = v; hash }
+      @ext_params.inject({}) { |hash, (k, v)| hash[k.gsub(/\Aext_/, "")] = v; hash }
     end
 
     def post_params
@@ -165,7 +165,7 @@ module IMS::LTI::Models::Messages
     end
 
     def jwt_params(private_key:, originating_domain:, algorithm: :HS256)
-      { 'jwt' => to_jwt(private_key: private_key, originating_domain: originating_domain, algorithm: algorithm) }
+      { "jwt" => to_jwt(private_key: private_key, originating_domain: originating_domain, algorithm: algorithm) }
     end
 
     def signed_post_params(secret)

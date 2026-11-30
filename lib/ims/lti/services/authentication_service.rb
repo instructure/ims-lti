@@ -19,7 +19,7 @@ module IMS::LTI::Services
       @secret = secret
       @additional_claims = {}
       @additional_params = {}
-      @grant_type = 'urn:ietf:params:oauth:grant-type:jwt-bearer'
+      @grant_type = "urn:ietf:params:oauth:grant-type:jwt-bearer"
     end
 
     def connection
@@ -27,11 +27,11 @@ module IMS::LTI::Services
     end
 
     def access_token
-      access_token_request['access_token']
+      access_token_request["access_token"]
     end
 
     def expiration
-      expires_in = access_token_request['expires_in'].to_i
+      expires_in = access_token_request["expires_in"].to_i
       @_response_time + expires_in
     end
 

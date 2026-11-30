@@ -92,44 +92,44 @@ module IMS::LTI::Services
 
     # Namespaces used for parsing configuration XML
     LTI_NAMESPACES = {
-      "xmlns" => 'http://www.imsglobal.org/xsd/imslticc_v1p0',
-      "blti" => 'http://www.imsglobal.org/xsd/imsbasiclti_v1p0',
-      "lticm" => 'http://www.imsglobal.org/xsd/imslticm_v1p0',
-      "lticp" => 'http://www.imsglobal.org/xsd/imslticp_v1p0',
+      "xmlns" => "http://www.imsglobal.org/xsd/imslticc_v1p0",
+      "blti" => "http://www.imsglobal.org/xsd/imsbasiclti_v1p0",
+      "lticm" => "http://www.imsglobal.org/xsd/imslticm_v1p0",
+      "lticp" => "http://www.imsglobal.org/xsd/imslticp_v1p0",
     }
 
     # Parse tool configuration data out of the Common Cartridge LTI link XML
     def process_xml(xml)
       doc = REXML::Document.new xml
-      if root = REXML::XPath.first(doc, 'xmlns:cartridge_basiclti_link')
-        @title = get_node_text(root, 'blti:title')
-        @description = get_node_text(root, 'blti:description')
-        @launch_url = get_node_text(root, 'blti:launch_url')
-        @secure_launch_url = get_node_text(root, 'blti:secure_launch_url')
-        @icon = get_node_text(root, 'blti:icon')
-        @secure_icon = get_node_text(root, 'blti:secure_icon')
-        @cartridge_bundle = get_node_att(root, 'xmlns:cartridge_bundle', 'identifierref')
-        @cartridge_icon = get_node_att(root, 'xmlns:cartridge_icon', 'identifierref')
+      if root = REXML::XPath.first(doc, "xmlns:cartridge_basiclti_link")
+        @title = get_node_text(root, "blti:title")
+        @description = get_node_text(root, "blti:description")
+        @launch_url = get_node_text(root, "blti:launch_url")
+        @secure_launch_url = get_node_text(root, "blti:secure_launch_url")
+        @icon = get_node_text(root, "blti:icon")
+        @secure_icon = get_node_text(root, "blti:secure_icon")
+        @cartridge_bundle = get_node_att(root, "xmlns:cartridge_bundle", "identifierref")
+        @cartridge_icon = get_node_att(root, "xmlns:cartridge_icon", "identifierref")
 
-        if vendor = REXML::XPath.first(root, 'blti:vendor')
-          @vendor_code = get_node_text(vendor, 'lticp:code')
-          @vendor_description = get_node_text(vendor, 'lticp:description')
-          @vendor_name = get_node_text(vendor, 'lticp:name')
-          @vendor_url = get_node_text(vendor, 'lticp:url')
-          @vendor_contact_email = get_node_text(vendor, '//lticp:contact/lticp:email')
-          @vendor_contact_name = get_node_text(vendor, '//lticp:contact/lticp:name')
+        if vendor = REXML::XPath.first(root, "blti:vendor")
+          @vendor_code = get_node_text(vendor, "lticp:code")
+          @vendor_description = get_node_text(vendor, "lticp:description")
+          @vendor_name = get_node_text(vendor, "lticp:name")
+          @vendor_url = get_node_text(vendor, "lticp:url")
+          @vendor_contact_email = get_node_text(vendor, "//lticp:contact/lticp:email")
+          @vendor_contact_name = get_node_text(vendor, "//lticp:contact/lticp:name")
         end
 
-        if custom = REXML::XPath.first(root, 'blti:custom', LTI_NAMESPACES)
+        if custom = REXML::XPath.first(root, "blti:custom", LTI_NAMESPACES)
           set_properties(@custom_params, custom)
         end
 
-        REXML::XPath.each(root, 'blti:extensions', LTI_NAMESPACES) do |vendor_ext_node|
-          platform = vendor_ext_node.attributes['platform']
+        REXML::XPath.each(root, "blti:extensions", LTI_NAMESPACES) do |vendor_ext_node|
+          platform = vendor_ext_node.attributes["platform"]
           properties = {}
           set_properties(properties, vendor_ext_node)
-          REXML::XPath.each(vendor_ext_node, 'lticm:options', LTI_NAMESPACES) do |options_node|
-            opt_name = options_node.attributes['name']
+          REXML::XPath.each(vendor_ext_node, "lticm:options", LTI_NAMESPACES) do |options_node|
+            opt_name = options_node.attributes["name"]
             options = {}
             set_properties(options, options_node)
             properties[opt_name] = options
@@ -146,16 +146,16 @@ module IMS::LTI::Services
       builder = Builder::XmlMarkup.new(:indent => opts[:indent] || 0)
       builder.instruct!
       builder.cartridge_basiclti_link("xmlns" => "http://www.imsglobal.org/xsd/imslticc_v1p0",
-                                      "xmlns:blti" => 'http://www.imsglobal.org/xsd/imsbasiclti_v1p0',
-                                      "xmlns:lticm" => 'http://www.imsglobal.org/xsd/imslticm_v1p0',
-                                      "xmlns:lticp" => 'http://www.imsglobal.org/xsd/imslticp_v1p0',
+                                      "xmlns:blti" => "http://www.imsglobal.org/xsd/imsbasiclti_v1p0",
+                                      "xmlns:lticm" => "http://www.imsglobal.org/xsd/imslticm_v1p0",
+                                      "xmlns:lticp" => "http://www.imsglobal.org/xsd/imslticp_v1p0",
                                       "xmlns:xsi" => "http://www.w3.org/2001/XMLSchema-instance",
                                       "xsi:schemaLocation" => "http://www.imsglobal.org/xsd/imslticc_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticc_v1p0.xsd http://www.imsglobal.org/xsd/imsbasiclti_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imsbasiclti_v1p0p1.xsd http://www.imsglobal.org/xsd/imslticm_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticm_v1p0.xsd http://www.imsglobal.org/xsd/imslticp_v1p0 http://www.imsglobal.org/xsd/lti/ltiv1p0/imslticp_v1p0.xsd") do |blti_node|
-        %w{title description launch_url secure_launch_url icon secure_icon}.each do |key|
+        %w[title description launch_url secure_launch_url icon secure_icon].each do |key|
           blti_node.blti key.to_sym, self.send(key) if self.send(key)
         end
 
-        vendor_keys = %w{name code description url}
+        vendor_keys = %w[name code description url]
         if vendor_keys.any? { |k| self.send("vendor_#{k}") } || vendor_contact_email
           blti_node.blti :vendor do |v_node|
             vendor_keys.each do |key|
@@ -174,7 +174,7 @@ module IMS::LTI::Services
           blti_node.tag!("blti:custom") do |custom_node|
             @custom_params.keys.sort.each do |key|
               val = @custom_params[key]
-              custom_node.lticm :property, val, 'name' => key
+              custom_node.lticm :property, val, "name" => key
             end
           end
         end
@@ -189,11 +189,11 @@ module IMS::LTI::Services
                   ext_node.lticm(:options, :name => key) do |type_node|
                     val.keys.sort.each do |p_key|
                       p_val = val[p_key]
-                      type_node.lticm :property, p_val, 'name' => p_key
+                      type_node.lticm :property, p_val, "name" => p_key
                     end
                   end
                 else
-                  ext_node.lticm :property, val, 'name' => key
+                  ext_node.lticm :property, val, "name" => key
                 end
               end
             end
@@ -224,8 +224,8 @@ module IMS::LTI::Services
     end
 
     def set_properties(hash, node)
-      REXML::XPath.each(node, 'lticm:property', LTI_NAMESPACES) do |prop|
-        hash[prop.attributes['name']] = prop.text
+      REXML::XPath.each(node, "lticm:property", LTI_NAMESPACES) do |prop|
+        hash[prop.attributes["name"]] = prop.text
       end
     end
   end

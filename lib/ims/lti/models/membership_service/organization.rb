@@ -10,7 +10,7 @@ module IMS::LTI::Models::MembershipService
       @id = opts[:id]
       @membership = opts[:membership]
       @name = opts[:name]
-      @type = 'Organization'
+      @type = "Organization"
     end
   end
 end

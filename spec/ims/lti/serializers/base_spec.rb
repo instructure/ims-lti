@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
+require "spec_helper"
 
 class Serializer < IMS::LTI::Serializers::Base
   set_attributes :field1, :field2
@@ -33,8 +33,8 @@ end
 
 module IMS::LTI::Serializers
   describe Base do
-    describe '.as_json' do
-      context 'with an object that has values for all fields' do
+    describe ".as_json" do
+      context "with an object that has values for all fields" do
         let(:obj) do
           Serializable.new({
                              field1: 1,
@@ -49,34 +49,34 @@ module IMS::LTI::Serializers
 
         let(:output) { Serializer.as_json(obj) }
 
-        it 'outputs attributes added using .attributes' do
+        it "outputs attributes added using .attributes" do
           expect(output[:field1]).to eq 1
           expect(output[:field2]).to eq 2
         end
 
-        it 'outputs a custom key' do
+        it "outputs a custom key" do
           expect(output[:@field3]).to eq 3
         end
 
-        it 'outputs an optional attribute' do
+        it "outputs an optional attribute" do
           expect(output[:field4]).to eq 4
         end
 
-        it 'outputs a custom key for an optional attribute' do
+        it "outputs a custom key for an optional attribute" do
           expect(output[:@field5]).to eq 5
         end
 
-        it 'outputs a serialized serializable with a custom key' do
+        it "outputs a serialized serializable with a custom key" do
           expect(output[:@field6]).to eq({ foo: :bar, bar: :foo })
         end
 
-        it 'outputs a serialized list of serializables for an optional attribute' do
+        it "outputs a serialized list of serializables for an optional attribute" do
           expected = [{ foo: :bar, bar: :foo }, { bar: :foo, foo: :bar }]
           expect(output[:field7]).to match_array expected
         end
       end
 
-      context 'with an object that has no values for all fields' do
+      context "with an object that has no values for all fields" do
         let(:obj) do
           Serializable.new({
                              field1: nil,
@@ -91,7 +91,7 @@ module IMS::LTI::Serializers
 
         let(:output) { Serializer.as_json(obj) }
 
-        it 'outputs non-optional fields' do
+        it "outputs non-optional fields" do
           expect(output.size).to eq 5
           expect(output.key?(:field1)).to eq true
           expect(output[:field1]).to be_nil
@@ -105,7 +105,7 @@ module IMS::LTI::Serializers
           expect(output[:field8]).to be_nil
         end
 
-        it 'does not output optional fields' do
+        it "does not output optional fields" do
           expect(output.key?(:field4)).to eq false
           expect(output.key?(:@field5)).to eq false
           expect(output.key?(:field7)).to eq false
@@ -113,7 +113,7 @@ module IMS::LTI::Serializers
       end
     end
 
-    describe '.to_json' do
+    describe ".to_json" do
       let(:obj) do
         Serializable.new({
                            field1: 1,
@@ -127,7 +127,7 @@ module IMS::LTI::Serializers
                          })
       end
 
-      it 'outputs valid json' do
+      it "outputs valid json" do
         json = Serializer.to_json(obj)
         expected = {
           :field1 => 1,
@@ -140,15 +140,15 @@ module IMS::LTI::Serializers
       end
     end
 
-    describe '.attributes' do
-      it 'returns a list of configured attributes' do
+    describe ".attributes" do
+      it "returns a list of configured attributes" do
         attributes = [:field1, :field2, :field3, :field4, :field5, :field6, :field7, :field8]
         expect(Serializer.attributes).to match_array(attributes)
       end
     end
 
-    describe '.options_for_attribute' do
-      it 'returns the options for an option added with .attributes' do
+    describe ".options_for_attribute" do
+      it "returns the options for an option added with .attributes" do
         options = Serializer.options_for_attribute(:field1)
         expected_options = {
           optional: false,
@@ -159,7 +159,7 @@ module IMS::LTI::Serializers
         expect(options).to eq expected_options
       end
 
-      it 'returns the options for an attribute added with .set_attribute' do
+      it "returns the options for an attribute added with .set_attribute" do
         options = Serializer.options_for_attribute(:field5)
         expected_options = {
           optional: true,
@@ -170,7 +170,7 @@ module IMS::LTI::Serializers
         expect(options).to eq expected_options
       end
 
-      it 'returns the options for an attribute added with .has_serializable' do
+      it "returns the options for an attribute added with .has_serializable" do
         options = Serializer.options_for_attribute(:field6)
         expected_options = {
           optional: false,
@@ -181,7 +181,7 @@ module IMS::LTI::Serializers
         expect(options).to eq expected_options
       end
 
-      it 'returns the options for an attribute added with .has_list_of_serializables' do
+      it "returns the options for an attribute added with .has_list_of_serializables" do
         options = Serializer.options_for_attribute(:field7)
         expected_options = {
           optional: true,

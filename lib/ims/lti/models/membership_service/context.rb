@@ -6,7 +6,7 @@ module IMS::LTI::Models::MembershipService
 
     def initialize(opts = {})
       super(opts)
-      @type = 'Context'
+      @type = "Context"
       @context_id = opts[:context_id]
     end
   end

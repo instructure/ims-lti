@@ -8,8 +8,8 @@ module IMS::LTI::Models::MembershipService
 
     def initialize(opts = {})
       @id = opts[:id]
-      @type = 'Page'
-      @context = 'http://purl.imsglobal.org/ctx/lis/v2/MembershipContainer'
+      @type = "Page"
+      @context = "http://purl.imsglobal.org/ctx/lis/v2/MembershipContainer"
       @differences = opts[:differences]
       @page_of = opts[:page_of]
       @next_page = opts[:next_page]

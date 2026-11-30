@@ -7,9 +7,9 @@ module IMS::LTI::Models::MembershipService
     def initialize(opts = {})
       super(opts)
       @id = opts[:id]
-      @context = 'http://purl.imsglobal.org/ctx/lis/v2/MembershipContainer'
-      @type = 'LISMembershipContainer'
-      @membership_predicate = 'http://www.w3.org/ns/org#membership'
+      @context = "http://purl.imsglobal.org/ctx/lis/v2/MembershipContainer"
+      @type = "LISMembershipContainer"
+      @membership_predicate = "http://www.w3.org/ns/org#membership"
     end
   end
 end

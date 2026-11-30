@@ -9,7 +9,7 @@ module IMS::LTI::Models::Messages
                         :tool_proxy_guid,
                         :tool_proxy_url
 
-    MESSAGE_TYPE = 'ToolProxyRegistrationRequest'
+    MESSAGE_TYPE = "ToolProxyRegistrationRequest"
 
     def initialize(attrs = {})
       super(attrs)

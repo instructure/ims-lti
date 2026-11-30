@@ -5,16 +5,16 @@ module IMS::LTI::Models
     CONTEXT = "http://purl.imsglobal.org/ctx/lti/v2/ToolConsumerProfile"
     TYPE = "ToolConsumerProfile"
 
-    MESSAGING_CAPABILITIES = %w(basic-lti-launch-request)
-    OUTCOMES_CAPABILITIES = %w(Result.autocreate)
+    MESSAGING_CAPABILITIES = %w[basic-lti-launch-request]
+    OUTCOMES_CAPABILITIES = %w[Result.autocreate]
 
     add_attributes :lti_version, :guid, :capability_offered, :security_profile
-    add_attribute :id, json_key: '@id'
-    add_attribute :type, json_key: '@type'
-    add_attribute :context, json_key: '@context'
-    add_attribute :security_profile, relation: 'IMS::LTI::Models::SecurityProfile'
-    add_attribute :product_instance, relation: 'IMS::LTI::Models::ProductInstance'
-    add_attribute :service_offered, relation: 'IMS::LTI::Models::RestService'
+    add_attribute :id, json_key: "@id"
+    add_attribute :type, json_key: "@type"
+    add_attribute :context, json_key: "@context"
+    add_attribute :security_profile, relation: "IMS::LTI::Models::SecurityProfile"
+    add_attribute :product_instance, relation: "IMS::LTI::Models::ProductInstance"
+    add_attribute :service_offered, relation: "IMS::LTI::Models::RestService"
 
     def initialize(attr = {})
       @context = [CONTEXT]

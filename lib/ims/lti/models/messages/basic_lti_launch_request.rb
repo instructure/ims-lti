@@ -30,7 +30,7 @@ module IMS::LTI::Models::Messages
                           :tool_consumer_instance_contact_email,
                           :tool_consumer_info_version
 
-    MESSAGE_TYPE = 'basic-lti-launch-request'
+    MESSAGE_TYPE = "basic-lti-launch-request"
 
     def initialize(attrs = {})
       super(attrs)

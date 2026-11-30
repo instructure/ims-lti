@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'uri'
+require "uri"
 
 module IMS::LTI::Models
   class LTIModel
-    LTI_VERSION_2P0 = 'LTI-2p0'.freeze
-    LTI_VERSION_2P1 = 'LTI-2p1'.freeze
+    LTI_VERSION_2P0 = "LTI-2p0".freeze
+    LTI_VERSION_2P1 = "LTI-2p1".freeze
 
     def initialize(attributes = {})
       @ext_attributes = {}
@@ -225,7 +225,7 @@ module IMS::LTI::Models
 
     def get_constant(constant)
       obj = Object
-      constant.split('::').each { |c| obj = obj.const_get(c) }
+      constant.split("::").each { |c| obj = obj.const_get(c) }
       obj
     end
   end

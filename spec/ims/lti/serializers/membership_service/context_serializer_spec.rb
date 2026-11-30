@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
+require "spec_helper"
 
 module IMS::LTI::Serializers::MembershipService
   describe ContextSerializer do
-    it 'serializes the right set of attributes' do
+    it "serializes the right set of attributes" do
       expected_attributes = [:id, :name, :type, :context_id, :membership]
       expect(ContextSerializer.attributes).to match_array expected_attributes
     end
 
-    it 'has the right options set for the id attribute' do
+    it "has the right options set for the id attribute" do
       expected_options = {
         optional: false,
         key: :@id,
@@ -19,7 +19,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(ContextSerializer.options_for_attribute(:id)).to eq expected_options
     end
 
-    it 'has the right options set for the name attribute' do
+    it "has the right options set for the name attribute" do
       expected_options = {
         optional: false,
         key: nil,
@@ -29,7 +29,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(ContextSerializer.options_for_attribute(:name)).to eq expected_options
     end
 
-    it 'has the right options set for the type attribute' do
+    it "has the right options set for the type attribute" do
       expected_options = {
         optional: false,
         key: :@type,
@@ -39,7 +39,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(ContextSerializer.options_for_attribute(:type)).to eq expected_options
     end
 
-    it 'has the right options set for the context_id attribute' do
+    it "has the right options set for the context_id attribute" do
       expected_options = {
         optional: false,
         key: :contextId,
@@ -49,7 +49,7 @@ module IMS::LTI::Serializers::MembershipService
       expect(ContextSerializer.options_for_attribute(:context_id)).to eq expected_options
     end
 
-    it 'has the right options set for the membership attribute' do
+    it "has the right options set for the membership attribute" do
       expected_options = {
         optional: false,
         key: nil,
