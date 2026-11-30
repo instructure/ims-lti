@@ -2,7 +2,7 @@
 
 module IMS::LTI::Services
   class MessageAuthenticator
-    attr_reader :launch_url, :params, :message, :simple_oauth_header, :signature, :consumer_key
+    attr_reader :launch_url, :params, :signature, :consumer_key
 
     def initialize(launch_url, params, secret)
       @launch_url = launch_url

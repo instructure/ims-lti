@@ -7,51 +7,73 @@ module IMS::LTI::Models
     LTI_VERSION_2P0 = "LTI-2p0"
     LTI_VERSION_2P1 = "LTI-2p1"
 
+    class << self
+      attr_writer :attributes
+
+      def attributes
+        if self == LTIModel
+          @attributes || []
+        else
+          superclass.send(:attributes) | (@attributes || [])
+        end
+      end
+
+      def add_attributes(attribute, *attrs)
+        attrs.unshift(attribute)
+        attrs -= attributes
+        return unless attrs.size.positive?
+
+        self.attributes += attrs
+        attr_accessor(attrs.shift, *attrs)
+      end
+
+      def add_attribute(attribute, options = {})
+        @serialization_options ||= {}
+        keys = @serialization_options.keys + options.keys
+        keys.each do |k|
+          @serialization_options[k] ||= {}
+          if options.key?(k)
+            @serialization_options[k][attribute] =
+              options[k]
+          else
+            @serialization_options[k].delete(attribute)
+          end
+        end
+        return if attributes.include? attribute
+
+        self.attributes += [attribute]
+        attr_accessor(attribute)
+      end
+
+      def inherit_attributes(attrs)
+        self.attributes += attrs
+      end
+
+      def inherited(subclass)
+        subclass.inherit_attributes(attributes)
+        super
+      end
+
+      def from_json(json)
+        new.from_json(json)
+      end
+
+      def serialization_options
+        @serialization_options ||= {}
+        if name == "IMS::LTI::Models::LTIModel"
+          @serialization_options
+        else
+          opts = superclass.send(:serialization_options) || {}
+          keys = opts.keys | @serialization_options.keys
+          keys.to_h { |k| [k, (opts[k] || {}).merge(@serialization_options[k] || {})] }
+        end
+      end
+    end
+
     def initialize(attributes = {})
       @ext_attributes = {}
       @unknown_attributes = {}
       self.attributes = attributes
-    end
-
-    def self.add_attributes(attribute, *attrs)
-      attrs.unshift(attribute)
-      attrs -= attributes
-      return unless attrs.size.positive?
-
-      self.attributes += attrs
-      attr_accessor(attrs.shift, *attrs)
-    end
-
-    def self.add_attribute(attribute, options = {})
-      @serialization_options ||= {}
-      keys = @serialization_options.keys + options.keys
-      keys.each do |k|
-        @serialization_options[k] ||= {}
-        if options.key?(k)
-          @serialization_options[k][attribute] =
-            options[k]
-        else
-          @serialization_options[k].delete(attribute)
-        end
-      end
-      return if attributes.include? attribute
-
-      self.attributes += [attribute]
-      attr_accessor(attribute)
-    end
-
-    def self.inherit_attributes(attrs)
-      attributes ||= []
-      self.attributes += attrs
-    end
-
-    def self.inherited(subclass)
-      subclass.inherit_attributes(attributes)
-      super
-    end
-
-    def self.from_json(json)
-      new.from_json(json)
     end
 
     def attributes
@@ -76,7 +98,7 @@ module IMS::LTI::Models
       end
     end
 
-    def as_json(options = {})
+    def as_json(**)
       json_hash = attributes
       serialization_attrs_for(:json_key).each { |attr| json_hash.delete(attr.to_s) }
       serialization_attrs_for(:relation).each do |attr|
@@ -114,14 +136,18 @@ module IMS::LTI::Models
     end
 
     def method_missing(meth, *args, &)
-      proc = ->(attr, hash) { /=$/.match?(meth) ? hash[attr] = args[0] : hash[attr] }
-      if (match = /^ext_([^=$]*)/.match(meth))
-        proc.call(match.to_s.to_sym, @ext_attributes)
-      elsif (match = /([^=$]*)/.match(meth))
-        proc.call(match.to_s.to_sym, @unknown_attributes)
+      name = meth.to_s
+      hash = name.start_with?("ext_") ? @ext_attributes : @unknown_attributes
+      if name.end_with?("=")
+        hash[name.delete_suffix("=").to_sym] = args[0]
       else
-        super
+        hash[meth]
       end
+    end
+
+    def respond_to_missing?(meth, include_private = false)
+      name = meth.to_s
+      name.start_with?("ext_") || name.end_with?("=") || @unknown_attributes&.key?(meth) || super
     end
 
     private
@@ -200,29 +226,6 @@ module IMS::LTI::Models
       else
         attr
       end.to_s
-    end
-
-    def self.attributes
-      if self == LTIModel
-        @attributes || []
-      else
-        superclass.send(:attributes) | (@attributes || [])
-      end
-    end
-
-    class << self
-      attr_writer :attributes
-    end
-
-    def self.serialization_options
-      @serialization_options ||= {}
-      if name == "IMS::LTI::Models::LTIModel"
-        @serialization_options
-      else
-        opts = superclass.send(:serialization_options) || {}
-        keys = opts.keys | @serialization_options.keys
-        keys.to_h { |k| [k, (opts[k] || {}).merge(@serialization_options[k] || {})] }
-      end
     end
 
     def serialization_options

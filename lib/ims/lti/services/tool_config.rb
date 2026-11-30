@@ -144,6 +144,7 @@ module IMS::LTI::Services
     def to_xml(opts = {})
       builder = Builder::XmlMarkup.new(indent: opts[:indent] || 0)
       builder.instruct!
+      # rubocop:disable-next Layout/LineLength
       builder.cartridge_basiclti_link("xmlns" => "http://www.imsglobal.org/xsd/imslticc_v1p0",
                                       "xmlns:blti" => "http://www.imsglobal.org/xsd/imsbasiclti_v1p0",
                                       "xmlns:lticm" => "http://www.imsglobal.org/xsd/imslticm_v1p0",

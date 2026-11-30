@@ -296,6 +296,40 @@ module IMS::LTI::Models
           obj.unknown_custom_field = 789
           expect(obj.unknown_custom_field).to eq 789
         end
+
+        describe "dynamic method handling" do
+          let(:obj) { sample_class.new(unknown_custom_field: 1) }
+
+          it "responds to ext_ methods" do
+            expect(obj).to respond_to(:ext_anything)
+            expect(obj).to respond_to(:ext_anything=)
+          end
+
+          it "responds to stored unknown attributes" do
+            expect(obj).to respond_to(:unknown_custom_field)
+          end
+
+          it "responds to unknown attribute setters" do
+            expect(obj).to respond_to(:other_field=)
+          end
+
+          it "does not respond to unrelated methods" do
+            expect(obj).not_to respond_to(:never_stored)
+            expect(obj).not_to respond_to(:marshal_dump)
+            expect(obj).not_to respond_to(:marshal_load)
+          end
+
+          it "returns nil when reading an unknown attribute that was never stored" do
+            expect(obj.never_stored).to be_nil
+          end
+
+          it "round-trips through Marshal" do
+            contact = Contact.new(email: "a@example.com", unknown_custom_field: 1)
+            copy = Marshal.load(Marshal.dump(contact))
+            expect(copy.email).to eq "a@example.com"
+            expect(copy.unknown_custom_field).to eq 1
+          end
+        end
       end
     end
   end

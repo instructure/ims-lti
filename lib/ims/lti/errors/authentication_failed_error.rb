@@ -5,6 +5,7 @@ module IMS::LTI::Errors
     attr_reader :response
 
     def initialize(response: nil)
+      super()
       @response = response
     end
   end

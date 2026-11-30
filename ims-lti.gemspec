@@ -26,8 +26,4 @@ Gem::Specification.new do |spec|
   spec.add_dependency "json-jwt", "~> 1.17"
   spec.add_dependency "rexml"
   spec.add_dependency "simple_oauth", ">= 0.3.1", "< 2.0"
-
-  spec.add_development_dependency "rake", "~> 13.0"
-  spec.add_development_dependency "rspec", "~> 3.2"
-  spec.add_development_dependency "timecop", "~>0.8"
 end

@@ -75,8 +75,10 @@ module IMS::LTI::Services
       ret_val = {}
 
       is_split_secret_capable = tool_proxy.enabled_capabilities.include?("Security.splitSecret")
-      has_shared_secret = !tool_proxy.security_contract.shared_secret.nil? && !tool_proxy.security_contract.shared_secret.empty?
-      has_split_secret = !tool_proxy.security_contract.tp_half_shared_secret.nil? && !tool_proxy.security_contract.tp_half_shared_secret.empty?
+      has_shared_secret = !tool_proxy.security_contract.shared_secret.nil? &&
+                          !tool_proxy.security_contract.shared_secret.empty?
+      has_split_secret = !tool_proxy.security_contract.tp_half_shared_secret.nil? &&
+                         !tool_proxy.security_contract.tp_half_shared_secret.empty?
 
       if is_split_secret_capable
         ret_val[:missing_secret] = :tp_half_shared_secret unless has_split_secret

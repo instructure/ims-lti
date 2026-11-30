@@ -2,15 +2,14 @@
 
 module IMS::LTI::Services
   class AuthenticationService
-    attr_accessor :connection,
-                  :iss,
+    attr_writer :connection
+    attr_accessor :iss,
                   :aud,
                   :sub,
                   :secret,
                   :grant_type,
                   :additional_claims,
                   :additional_params
-    attr_writer :secret
 
     def initialize(iss:, aud:, sub:, secret:)
       @iss = iss
@@ -32,7 +31,7 @@ module IMS::LTI::Services
 
     def expiration
       expires_in = access_token_request["expires_in"].to_i
-      @_response_time + expires_in
+      @response_time + expires_in
     end
 
     def expired?
@@ -40,8 +39,8 @@ module IMS::LTI::Services
     end
 
     def invalidate!
-      @_access_token_request = nil
-      @_response_time = nil
+      @access_token_request = nil
+      @response_time = nil
     end
 
     private
@@ -66,7 +65,7 @@ module IMS::LTI::Services
         response = connection.post(aud, body)
         raise IMS::LTI::Errors::AuthenticationFailedError.new(response:) unless response.success?
 
-        @_response_time = Time.now
+        @response_time = Time.now
         response.body
       end
     end

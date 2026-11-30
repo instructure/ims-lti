@@ -36,6 +36,7 @@ module IMS::LTI::Models::Messages
       end
 
       def inherited(klass)
+        super
         @descendants ||= Set.new
         @descendants << klass
         superclass.inherited(klass) unless self == Message
@@ -150,13 +151,13 @@ module IMS::LTI::Models::Messages
       end
     end
 
-    def get_custom_params
+    def get_custom_params # rubocop:disable Naming/AccessorMethodName
       @custom_params.each_with_object({}) do |(k, v), hash|
         hash[k.delete_prefix("custom_")] = v
       end
     end
 
-    def get_ext_params
+    def get_ext_params # rubocop:disable Naming/AccessorMethodName
       @ext_params.each_with_object({}) do |(k, v), hash|
         hash[k.delete_prefix("ext_")] = v
       end
@@ -212,6 +213,10 @@ module IMS::LTI::Models::Messages
       else
         super
       end
+    end
+
+    def respond_to_missing?(meth, include_private = false)
+      meth.match?(/^(custom|ext)_([^=$]*)/) || super
     end
 
     def to_jwt(private_key:, originating_domain:, algorithm: :HS256)

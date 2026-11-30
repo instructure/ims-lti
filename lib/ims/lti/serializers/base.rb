@@ -75,6 +75,7 @@ module IMS::LTI::Serializers
     @attributes = Set.new
 
     def self.inherited(subclass)
+      super
       subclass.instance_variable_set(:@filter, Filter.new)
       subclass.instance_variable_set(:@attributes, Set.new)
     end
@@ -88,13 +89,13 @@ module IMS::LTI::Serializers
       names.each { |name| set_attribute(name) }
     end
 
-    def self.has_serializable(name, opts = {})
+    def self.has_serializable(name, opts = {}) # rubocop:disable Naming/PredicatePrefix
       opts[:serializable] = true
       opts[:list_of_serializables] = false
       set_attribute(name, opts)
     end
 
-    def self.has_list_of_serializables(name, opts = {})
+    def self.has_list_of_serializables(name, opts = {}) # rubocop:disable Naming/PredicatePrefix
       opts[:list_of_serializables] = true
       opts[:serializable] = false
       set_attribute(name, opts)
