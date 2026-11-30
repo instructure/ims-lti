@@ -14,9 +14,10 @@ Gem::Specification.new do |spec|
   spec.license = 'MIT'
 
   spec.files = Dir['{lib}/**/*'] + ['LICENSE.txt', 'README.md', 'Changelog.txt']
-  spec.executables = spec.files.grep(%r{^bin/}) { |f| File.basename(f) }
-  spec.test_files = spec.files.grep(%r{^(test|spec|features)/})
-  spec.require_paths = ['lib']
+
+  spec.metadata["rubygems_mfa_required"] = "true"
+
+  spec.required_ruby_version = ">= 3.2"
 
   spec.add_dependency 'addressable', '~> 2.5', '>= 2.5.1'
   spec.add_dependency 'builder', '~> 3.2'
@@ -25,11 +26,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'simple_oauth', '~> 0.3', '>= 0.3.1'
   spec.add_dependency 'rexml'
 
-  spec.add_development_dependency 'guard', '~> 2.13'
-  spec.add_development_dependency 'guard-rspec', '~> 4.6'
-  spec.add_development_dependency 'listen', '~> 3.0'
-  spec.add_development_dependency 'pry', '~> 0.10'
-  spec.add_development_dependency 'rake', '~> 12.0'
+  spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rspec', '~> 3.2'
   spec.add_development_dependency 'timecop', '~>0.8'
 end
