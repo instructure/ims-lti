@@ -5,3 +5,14 @@ inherit_gem:
 
 plugins:
   - rubocop-rake
+
+Naming/ConstantName:
+  Enabled: false
+
+RSpec/NamedSubject:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+Style/Documentation:
+  Enabled: false
