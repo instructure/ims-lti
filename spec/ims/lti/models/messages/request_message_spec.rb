@@ -21,29 +21,33 @@ module IMS::LTI::Models::Messages
     end
 
     describe "parameters" do
-      class CustomMessage < RequestMessage
-        add_deprecated_params :foo
+      let(:custom_message_class) do
+        Class.new(RequestMessage) do
+          add_deprecated_params :foo
+        end
       end
 
-      subject { CustomMessage.new(lti_version: "1", user_id: 3, launch_presentation_locale: "en", foo: "bar") }
+      subject(:message) do
+        custom_message_class.new(lti_version: "1", user_id: 3, launch_presentation_locale: "en", foo: "bar")
+      end
 
       it "returns all the supported params" do
-        expect(subject.parameters).to eq({ "lti_version" => "1",
+        expect(message.parameters).to eq({ "lti_version" => "1",
                                            "user_id" => 3,
                                            "launch_presentation_locale" => "en",
                                            "foo" => "bar" })
       end
 
       it "returns the required params" do
-        expect(subject.required_params).to eq({ "lti_version" => "1" })
+        expect(message.required_params).to eq({ "lti_version" => "1" })
       end
 
       it "returns the recommended params" do
-        expect(subject.recommended_params).to eq({ "user_id" => 3 })
+        expect(message.recommended_params).to eq({ "user_id" => 3 })
       end
 
       it "returns the deprecated params" do
-        expect(subject.deprecated_params).to eq({ "foo" => "bar" })
+        expect(message.deprecated_params).to eq({ "foo" => "bar" })
       end
     end
   end

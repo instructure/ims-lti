@@ -242,23 +242,23 @@ module IMS::LTI::Services
     end
 
     describe "#invalid_security_profiles" do
-      let(:security_profile1) { IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test1", digest_algorithm: "invalid") }
-      let(:security_profile2) { IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test2", digest_algorithm: "HS256") }
+      let(:invalid_profile) { IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test1", digest_algorithm: "invalid") }
+      let(:valid_profile) { IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test2", digest_algorithm: "HS256") }
 
       it "returns an empty array if the security profiles are valid" do
-        tool_consumer_profile.security_profile = [security_profile2]
-        tool_proxy.tool_profile.security_profile = [security_profile2]
+        tool_consumer_profile.security_profile = [valid_profile]
+        tool_proxy.tool_profile.security_profile = [valid_profile]
         expect(tp_validator.invalid_security_profiles).to eq []
       end
 
       it "returns the name of invalid security profiles" do
-        tool_consumer_profile.security_profile = [security_profile2]
-        tool_proxy.tool_profile.security_profile = [security_profile2, security_profile1]
+        tool_consumer_profile.security_profile = [valid_profile]
+        tool_proxy.tool_profile.security_profile = [valid_profile, invalid_profile]
         expect(tp_validator.invalid_security_profiles).to eq [{ name: "test1" }]
       end
 
       it "returns the invalid algorithms" do
-        tool_consumer_profile.security_profile = [security_profile2]
+        tool_consumer_profile.security_profile = [valid_profile]
         security_profile3 = IMS::LTI::Models::SecurityProfile.new(security_profile_name: "test2",
                                                                   digest_algorithm: %w[
                                                                     HS256 ENC123

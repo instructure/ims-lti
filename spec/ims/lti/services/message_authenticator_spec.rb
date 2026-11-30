@@ -50,7 +50,7 @@ module IMS::LTI::Services
         expect(authenticator.valid_signature?).to be false
       end
 
-      context "jwt" do
+      describe "jwt" do
         let(:originating_domain) { "example.com" }
         let(:consumer_key) { "42" }
         let(:orig_message) do
@@ -100,7 +100,9 @@ module IMS::LTI::Services
 
     describe "#base_string" do
       it "returns the base string" do
-        expect(subject.base_string).to start_with "POST&http%3A%2F%2Fwww.example.com%2F&lti_message_type%3Dbasic-lti-launch-request"
+        expect(subject.base_string).to start_with(
+          "POST&http%3A%2F%2Fwww.example.com%2F&lti_message_type%3Dbasic-lti-launch-request"
+        )
       end
     end
 

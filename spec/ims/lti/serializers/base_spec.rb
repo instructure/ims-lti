@@ -26,7 +26,7 @@ class Serializable
     @field8 = opts[:field8]
   end
 
-  def as_json(opts = {})
+  def as_json(**)
     { foo: :bar, bar: :foo }
   end
 end

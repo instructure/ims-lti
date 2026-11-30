@@ -85,10 +85,10 @@ module IMS::LTI::Services
       end
 
       it "doesn't set the reregistration_confirm_url if not provided" do
-        response = double("response", status: 201, body: '{"tool_proxy_guid": "another_guid"}')
+        response = instance_double(Faraday::Response, status: 201, body: '{"tool_proxy_guid": "another_guid"}')
         allow(faraday).to receive(:post) do |&arg|
           headers = {}
-          request = double("request)", headers:).as_null_object
+          request = instance_double(Faraday::Request, headers:).as_null_object
           arg.call request
           expect(headers["VND-IMS-CONFIRM-URL"]).to be_nil
           response
@@ -106,13 +106,13 @@ module IMS::LTI::Services
                                                                             consumer_secret: reg_password))
           faraday
         end
-        response = double("response", status: 201, body: '{"tool_proxy_guid": "another_guid"}')
+        response = instance_double(Faraday::Response, status: 201, body: '{"tool_proxy_guid": "another_guid"}')
         allow(faraday).to receive(:post) { response }
         tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid: "a_guid")
         subject.register_tool_proxy(tool_proxy)
       end
 
-      context "reregistration" do
+      context "when re-registering" do
         let(:reregistration_request) { IMS::LTI::Models::Messages::ToolProxyUpdateRequest.new(tc_profile_url: "/profile/url") }
         let(:confirmation_url) { "http://example.com/tool_proxy/123?correlation_id=3" }
 
@@ -140,10 +140,10 @@ module IMS::LTI::Services
         end
 
         it "sets the reregistration_confirm_url in the header if provided" do
-          response = double("response", status: 200, body: '{"tool_proxy_guid": "another_guid"}')
+          response = instance_double(Faraday::Response, status: 200, body: '{"tool_proxy_guid": "another_guid"}')
           allow(faraday).to receive(:post) do |&arg|
             headers = {}
-            request = double("request)", headers:).as_null_object
+            request = instance_double(Faraday::Request, headers:).as_null_object
             arg.call request
             expect(headers["VND-IMS-CONFIRM-URL"]).to eq confirmation_url
             response
@@ -163,7 +163,7 @@ module IMS::LTI::Services
                                                                               consumer_secret: shared_secret))
             faraday
           end
-          response = double("response", status: 200, body: { tool_proxy_guid: }.to_json)
+          response = instance_double(Faraday::Response, status: 200, body: { tool_proxy_guid: }.to_json)
           allow(faraday).to receive(:post) { response }
           tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid:)
           subject.register_tool_proxy(tool_proxy, confirmation_url, shared_secret)

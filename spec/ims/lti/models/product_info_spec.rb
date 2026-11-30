@@ -5,11 +5,11 @@ require "spec_helper"
 module IMS::LTI::Models
   describe ProductInfo do
     it "serializes to JSON" do
-      subject.product_name = double("description", as_json: { "json_key" => "json_value" })
+      subject.product_name = instance_double(LocalizedText, as_json: { "json_key" => "json_value" })
       subject.product_version = "1.0"
-      subject.description = double("description", as_json: { "json_key" => "json_value" })
-      subject.technical_description = double("technical_description", as_json: { "json_key" => "json_value" })
-      subject.product_family = double("product_family", as_json: { "json_key" => "json_value" })
+      subject.description = instance_double(LocalizedText, as_json: { "json_key" => "json_value" })
+      subject.technical_description = instance_double(LocalizedText, as_json: { "json_key" => "json_value" })
+      subject.product_family = instance_double(ProductFamily, as_json: { "json_key" => "json_value" })
 
       expect(subject.as_json).to eq({
                                       "product_name" => { "json_key" => "json_value" },

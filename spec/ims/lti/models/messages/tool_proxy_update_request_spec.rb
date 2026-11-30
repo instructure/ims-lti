@@ -1,8 +1,5 @@
 # frozen_string_literal: true
 
-class ToolProxyUpdateRequestSpec
-end
-
 require "spec_helper"
 
 module IMS::LTI::Models::Messages

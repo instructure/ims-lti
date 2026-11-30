@@ -5,13 +5,13 @@ module IMS::LTI::Models
   describe ToolConsumerProfile do
     subject(:tool_consumer_profile) { ToolConsumerProfile.new }
 
-    it "should serialize to json" do
+    it "serializes to json" do
       subject.id = "my_id"
       subject.lti_version = "lti_v2p0"
       subject.guid = "my_guid"
-      subject.product_instance = double("product_instance", as_json: { "json_key" => "json_value" })
+      subject.product_instance = instance_double(ProductInstance, as_json: { "json_key" => "json_value" })
       subject.capability_offered = %w[123 abc]
-      subject.service_offered = double("service_offered", as_json: { "json_key" => "json_value" })
+      subject.service_offered = instance_double(RestService, as_json: { "json_key" => "json_value" })
       expect(subject.as_json).to eq({
                                       "@context" => [described_class::CONTEXT],
                                       "@type" => described_class::TYPE,
@@ -41,7 +41,8 @@ module IMS::LTI::Models
 
       it "looks up the profile by name" do
         tool_consumer_profile.security_profile = [security_profile]
-        profile = tool_consumer_profile.security_profile_by_name(security_profile_name: security_profile.security_profile_name)
+        profile = tool_consumer_profile
+                  .security_profile_by_name(security_profile_name: security_profile.security_profile_name)
         expect(profile).to eq security_profile
       end
     end

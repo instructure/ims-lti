@@ -64,11 +64,13 @@ module IMS::LTI::Models::Messages
       end
 
       describe "parameters" do
-        class CustomMesage < Message
-          add_deprecated_params :foo
+        let(:custom_message_class) do
+          Class.new(Message) do
+            add_deprecated_params :foo
+          end
         end
 
-        subject(:message) { CustomMesage.new(lti_version: "1", foo: "bar") }
+        subject(:message) { custom_message_class.new(lti_version: "1", foo: "bar") }
 
         it "returns all the supported params" do
           expect(message.parameters).to eq({ "lti_version" => "1", "foo" => "bar" })
@@ -134,7 +136,7 @@ module IMS::LTI::Models::Messages
       end
     end
 
-    context "OAuth" do
+    describe "OAuth methods" do
       describe "#signed_post_params" do
         it "creates a hash with the oauth signature" do
           message.custom_user_id = "user_id"
@@ -221,7 +223,7 @@ module IMS::LTI::Models::Messages
         expect(message).to be_a ToolProxyUpdateRequest
       end
 
-      context "jwt" do
+      describe "jwt" do
         let(:originating_domain) { "example.com" }
         let(:private_key) { "shhhh" }
         let(:consumer_key) { "42" }
@@ -272,7 +274,7 @@ module IMS::LTI::Models::Messages
       end
     end
 
-    context("jwt") do
+    describe "jwt" do
       let(:private_key) { "secret" }
       let(:launch_url) { "http://www.example.com" }
       let(:originating_domain) { "instructure.com" }
@@ -338,7 +340,7 @@ module IMS::LTI::Models::Messages
           expect(json1[:jti]).not_to eq json2[:jti]
         end
 
-        context "ims claims" do
+        describe "ims claims" do
           let(:user_id) { "user_id" }
 
           it "sets ims claims" do

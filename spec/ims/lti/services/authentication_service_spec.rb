@@ -99,8 +99,9 @@ module IMS::LTI::Services
         end
 
         it 'uses "urn:ietf:params:oauth:grant-type:jwt-bearer" as the default grant_type' do
-          expect(faraday).to receive(:post).with(aud,
-                                                 hash_including(grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer")).and_call_original
+          expect(faraday).to receive(:post)
+            .with(aud, hash_including(grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer"))
+            .and_call_original
           auth_service.access_token
         end
       end
