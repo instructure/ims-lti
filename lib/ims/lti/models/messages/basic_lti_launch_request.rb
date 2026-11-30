@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::Messages
   class BasicLTILaunchRequest < RequestMessage
     add_required_params :resource_link_id

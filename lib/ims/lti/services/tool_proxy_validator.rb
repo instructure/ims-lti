@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Services
   class ToolProxyValidator
     attr_reader :tool_proxy

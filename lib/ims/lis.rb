@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS
   module LIS
     require_relative 'lis/context_type/handles'

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class ToolProxy < LTIModel
     add_attributes :lti_version, :tool_proxy_guid, :custom, :custom_url, :enabled_capability, :tc_half_shared_secret

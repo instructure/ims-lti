@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Serializers
   module MembershipService
     require_relative 'membership_service/agent_serializer'

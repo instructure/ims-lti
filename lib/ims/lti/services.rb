@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI
   module Services
     require_relative 'services/oauth2_client'

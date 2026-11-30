@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::ContentItems
   class FileItem < ContentItem
     add_attribute :copy_advice, json_key: 'copyAdvice'

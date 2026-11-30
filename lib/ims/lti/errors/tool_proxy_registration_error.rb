@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Errors
   class ToolProxyRegistrationError < StandardError
     attr_reader :response_status, :response_body

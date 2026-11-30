@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class ContentItemContainer < IMS::LTI::Models::LTIModel
     add_attribute :context, json_key: '@context'

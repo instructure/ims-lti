@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::Messages
   class ContentItemSelection < Message
     add_optional_params :content_items, :data, :lti_msg, :lti_log, :lti_errormsg, :lti_errorlog

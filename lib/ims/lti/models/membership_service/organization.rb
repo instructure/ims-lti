@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::MembershipService
   class Organization
     include IMS::LTI::Models::Serializable

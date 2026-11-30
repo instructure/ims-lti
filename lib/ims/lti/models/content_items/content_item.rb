@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::ContentItems
   class ContentItem < IMS::LTI::Models::LTIModel
     add_attributes :text, :title, :url, :confirmUrl

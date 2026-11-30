@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::Messages
   class RegistrationRequest < RequestMessage
     add_required_params :reg_key,

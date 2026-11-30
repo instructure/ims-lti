@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class ToolConsumerProfile < LTIModel
     CONTEXT = "http://purl.imsglobal.org/ctx/lti/v2/ToolConsumerProfile"

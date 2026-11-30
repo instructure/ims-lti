@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class RestServiceProfile < LTIModel
     add_attributes :service, :action

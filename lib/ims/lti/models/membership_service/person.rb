@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::MembershipService
   class Person < Agent
     attr_reader :family_name, :name, :img, :given_name

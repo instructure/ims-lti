@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Converters
   class TimeJSONConverter
     def self.to_json_value(time)

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class ProductInfo < LTIModel
     add_attribute :product_version

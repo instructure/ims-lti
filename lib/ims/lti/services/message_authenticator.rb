@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Services
   class MessageAuthenticator
     attr_reader :launch_url, :params, :message, :simple_oauth_header, :signature, :consumer_key

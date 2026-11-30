@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::Messages
   class Message
     attr_reader :message_authenticator

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::ContentItems
   class LtiLinkItem < ContentItem
     add_attributes :custom

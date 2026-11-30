@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LIS
   module ContextType
     module URNs

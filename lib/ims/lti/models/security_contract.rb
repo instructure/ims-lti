@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class SecurityContract < LTIModel
     add_attributes :shared_secret, :tp_half_shared_secret

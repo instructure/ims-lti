@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   module MembershipService
     require_relative 'membership_service/agent'

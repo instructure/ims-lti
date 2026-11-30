@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::Messages
   class ContentItemSelectionRequest < RequestMessage
     add_required_params :accept_media_types, :accept_presentation_document_targets, :content_item_return_url

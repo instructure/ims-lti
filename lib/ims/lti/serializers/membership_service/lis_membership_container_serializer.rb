@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Serializers::MembershipService
   class LISMembershipContainerSerializer < IMS::LTI::Serializers::Base
     set_attribute :membership_predicate, key: :membershipPredicate

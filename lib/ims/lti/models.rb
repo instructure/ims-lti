@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI
   module Models
     require_relative 'models/lti_model'

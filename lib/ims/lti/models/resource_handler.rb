@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class ResourceHandler < LTIModel
     add_attribute :resource_type, relation: 'IMS::LTI::Models::ResourceType'

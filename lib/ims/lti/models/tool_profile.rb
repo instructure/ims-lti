@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class ToolProfile < LTIModel
     add_attributes :lti_version

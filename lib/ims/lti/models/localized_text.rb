@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class LocalizedText < LTIModel
     add_attributes :default_value, :key

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models
   class BaseUrlChoice < LTIModel
     add_attributes :default_base_url, :secure_base_url

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Models::Messages
   class RequestMessage < Message
     add_recommended_params :user_id,

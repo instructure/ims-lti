@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Services
   class AuthenticationService
     attr_accessor :connection,

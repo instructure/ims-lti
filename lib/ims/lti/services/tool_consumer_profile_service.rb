@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module IMS::LTI::Services
   class ToolConsumerProfileService
     attr_accessor :tcp
