@@ -37,7 +37,7 @@ module IMS::LTI::Services
 
       conn = Faraday.new do |conn|
         conn.request :oauth,
-                     { :consumer_key => consumer_key, :consumer_secret => consumer_secret, :body_hash => body_hash }
+                     { consumer_key:, consumer_secret:, body_hash: }
         conn.adapter :net_http
       end
 

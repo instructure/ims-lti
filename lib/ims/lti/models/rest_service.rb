@@ -16,7 +16,7 @@ module IMS::LTI::Models
     def profile
       RestServiceProfile.new(
         service: endpoint,
-        action: action
+        action:
       )
     end
 

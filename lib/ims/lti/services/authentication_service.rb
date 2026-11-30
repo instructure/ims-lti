@@ -49,8 +49,8 @@ module IMS::LTI::Services
     def access_token_request
       @_access_token_request ||= begin
         assertion = JSON::JWT.new(
-          iss: iss,
-          sub: sub,
+          iss:,
+          sub:,
           aud: aud.to_s,
           iat: Time.now.to_i,
           exp: 1.minute.from_now,
@@ -59,12 +59,12 @@ module IMS::LTI::Services
         assertion.merge!(@additional_claims)
         assertion = assertion.sign(@secret, :HS256).to_s
         body = {
-          grant_type: grant_type,
-          assertion: assertion
+          grant_type:,
+          assertion:
         }
         body.merge!(@additional_params)
         response = connection.post(aud, body)
-        raise IMS::LTI::Errors::AuthenticationFailedError.new(response: response) unless response.success?
+        raise IMS::LTI::Errors::AuthenticationFailedError.new(response:) unless response.success?
 
         @_response_time = Time.now
         response.body

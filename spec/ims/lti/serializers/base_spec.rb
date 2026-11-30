@@ -133,8 +133,8 @@ module IMS::LTI::Serializers
           :field1 => 1,
           :field2 => 2,
           :@field3 => 3,
-          :@field6 => { :foo => :bar, :bar => :foo },
-          :field8 => [{ :foo => :bar, :bar => :foo }]
+          :@field6 => { foo: :bar, bar: :foo },
+          :field8 => [{ foo: :bar, bar: :foo }]
         }.to_json
         expect(json).to eq(expected)
       end

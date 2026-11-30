@@ -36,9 +36,9 @@ module IMS::LTI::Services
           @parsed_params,
           @options.merge(
             {
-              consumer_key: consumer_key,
+              consumer_key:,
               consumer_secret: @secret,
-              signature: signature
+              signature:
             }
           )
         )

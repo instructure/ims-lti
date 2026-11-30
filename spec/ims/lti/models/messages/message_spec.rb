@@ -228,11 +228,11 @@ module IMS::LTI::Models::Messages
         let(:launch_url) { "http://example.com/launch" }
 
         let(:orig_message) do
-          m = BasicLTILaunchRequest.new(consumer_key: consumer_key)
+          m = BasicLTILaunchRequest.new(consumer_key:)
           m.launch_url = launch_url
           m
         end
-        let(:jwt_params) { orig_message.jwt_params(private_key: private_key, originating_domain: originating_domain) }
+        let(:jwt_params) { orig_message.jwt_params(private_key:, originating_domain:) }
 
         it "generates the correct message" do
           message = Message.generate(jwt_params)
@@ -277,11 +277,11 @@ module IMS::LTI::Models::Messages
       let(:launch_url) { "http://www.example.com" }
       let(:originating_domain) { "instructure.com" }
       let(:consumer_key) { "key" }
-      subject(:message) { Message.new(consumer_key: consumer_key) }
+      subject(:message) { Message.new(consumer_key:) }
 
       describe "#jwt_params" do
         it "returns a hash with a jwt assigned to the jwt key" do
-          params = message.jwt_params(private_key: private_key, originating_domain: originating_domain)
+          params = message.jwt_params(private_key:, originating_domain:)
           json = JSON::JWT.decode(params["jwt"], private_key)
           expect(json[:iss]).to eq originating_domain
         end
@@ -289,27 +289,27 @@ module IMS::LTI::Models::Messages
 
       describe "#to_jwt" do
         it "sets the 'iss' to the originating domain" do
-          jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+          jwt = message.to_jwt(private_key:, originating_domain:)
           json = JSON::JWT.decode(jwt, private_key)
           expect(json[:iss]).to eq originating_domain
         end
 
         it "sets the 'sub' to the consumer_key" do
-          jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+          jwt = message.to_jwt(private_key:, originating_domain:)
           json = JSON::JWT.decode(jwt, private_key)
           expect(json[:sub]).to eq consumer_key
         end
 
         it "sets the 'aud' to the launch_url" do
           message.launch_url = launch_url
-          jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+          jwt = message.to_jwt(private_key:, originating_domain:)
           json = JSON::JWT.decode(jwt, private_key)
           expect(json[:aud]).to eq launch_url
         end
 
         it "sets the iat to the current time" do
           Timecop.freeze do
-            jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+            jwt = message.to_jwt(private_key:, originating_domain:)
             json = JSON::JWT.decode(jwt, private_key)
             expect(json[:iat]).to eq Time.now.to_i
           end
@@ -317,21 +317,21 @@ module IMS::LTI::Models::Messages
 
         it "sets the exp to 5 minutes in the future" do
           Timecop.freeze do
-            jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+            jwt = message.to_jwt(private_key:, originating_domain:)
             json = JSON::JWT.decode(jwt, private_key)
             expect(json[:exp]).to eq (Time.now + 60 * 5).to_i
           end
         end
 
         it "sets a 'jti'" do
-          jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+          jwt = message.to_jwt(private_key:, originating_domain:)
           json = JSON::JWT.decode(jwt, private_key)
           expect(json[:jti]).to_not be_nil
         end
 
         it "creates a new jti each time" do
-          jwt1 = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
-          jwt2 = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+          jwt1 = message.to_jwt(private_key:, originating_domain:)
+          jwt2 = message.to_jwt(private_key:, originating_domain:)
           json1 = JSON::JWT.decode(jwt1, private_key)
           json2 = JSON::JWT.decode(jwt2, private_key)
           expect(json1[:jti]).to_not eq json2[:jti]
@@ -341,10 +341,10 @@ module IMS::LTI::Models::Messages
           let(:user_id) { "user_id" }
           it "sets ims claims" do
             roles = ["Instructor", "Student"]
-            message = Message.new(roles: roles)
+            message = Message.new(roles:)
             message.custom_user_id = user_id
             message.ext_life_universe_everything = 42
-            jwt = message.to_jwt(private_key: private_key, originating_domain: originating_domain)
+            jwt = message.to_jwt(private_key:, originating_domain:)
             json = JSON::JWT.decode(jwt, private_key)[:"org.imsglobal.lti.message"]
             expect(json).to eq (
               {

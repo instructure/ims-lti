@@ -69,12 +69,12 @@ module IMS::LTI::Services
 
       config.cartridge_bundle = "BLTI001_Bundle"
 
-      expect(clear_shema_stuffs(config.to_xml(:indent => 2))).to eq clear_shema_stuffs(cc_lti_xml)
+      expect(clear_shema_stuffs(config.to_xml(indent: 2))).to eq clear_shema_stuffs(cc_lti_xml)
     end
 
     it "reads an xml config" do
       config = IMS::LTI::Services::ToolConfig.create_from_xml(cc_lti_xml)
-      expect(clear_shema_stuffs(config.to_xml(:indent => 2))).to eq clear_shema_stuffs(cc_lti_xml)
+      expect(clear_shema_stuffs(config.to_xml(indent: 2))).to eq clear_shema_stuffs(cc_lti_xml)
     end
   end
 end

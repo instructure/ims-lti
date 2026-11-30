@@ -165,7 +165,7 @@ module IMS::LTI::Models::Messages
     end
 
     def jwt_params(private_key:, originating_domain:, algorithm: :HS256)
-      { "jwt" => to_jwt(private_key: private_key, originating_domain: originating_domain, algorithm: algorithm) }
+      { "jwt" => to_jwt(private_key:, originating_domain:, algorithm:) }
     end
 
     def signed_post_params(secret)
@@ -219,12 +219,12 @@ module IMS::LTI::Models::Messages
       ims[:custom] = get_custom_params
       ims[:ext] = get_ext_params
       claim = {
-        iss: originating_domain,
-        sub: consumer_key,
-        aud: launch_url,
-        iat: now,
-        exp: exp,
-        jti: SecureRandom.uuid,
+        :iss => originating_domain,
+        :sub => consumer_key,
+        :aud => launch_url,
+        :iat => now,
+        :exp => exp,
+        :jti => SecureRandom.uuid,
         "org.imsglobal.lti.message" => ims
       }
       jwt = JSON::JWT.new(claim).sign(private_key, algorithm)

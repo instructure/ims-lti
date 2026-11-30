@@ -297,7 +297,7 @@ module IMS::LTI::Services
                 invalid_message_types: ["invalid"]
               }
             },
-            :invalid_services => {
+            invalid_services: {
               "ToolProxy.item" => ["PUT"]
             },
             invalid_security_profiles:

@@ -53,11 +53,11 @@ module IMS::LTI::Services
         let(:originating_domain) { "example.com" }
         let(:consumer_key) { "42" }
         let(:orig_message) do
-          m = IMS::LTI::Models::Messages::BasicLTILaunchRequest.new(consumer_key: consumer_key)
+          m = IMS::LTI::Models::Messages::BasicLTILaunchRequest.new(consumer_key:)
           m.launch_url = launch_url
           m
         end
-        let(:jwt_params) { orig_message.jwt_params(private_key: secret, originating_domain: originating_domain) }
+        let(:jwt_params) { orig_message.jwt_params(private_key: secret, originating_domain:) }
 
         it "validates a jwt message" do
           authenticator = MessageAuthenticator.new(launch_url, jwt_params, secret)

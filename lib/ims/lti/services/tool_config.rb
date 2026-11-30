@@ -143,7 +143,7 @@ module IMS::LTI::Services
 
     # Generate XML from the current settings
     def to_xml(opts = {})
-      builder = Builder::XmlMarkup.new(:indent => opts[:indent] || 0)
+      builder = Builder::XmlMarkup.new(indent: opts[:indent] || 0)
       builder.instruct!
       builder.cartridge_basiclti_link("xmlns" => "http://www.imsglobal.org/xsd/imslticc_v1p0",
                                       "xmlns:blti" => "http://www.imsglobal.org/xsd/imsbasiclti_v1p0",
@@ -182,11 +182,11 @@ module IMS::LTI::Services
         if !@extensions.empty?
           @extensions.keys.sort.each do |ext_platform|
             ext_params = @extensions[ext_platform]
-            blti_node.blti(:extensions, :platform => ext_platform) do |ext_node|
+            blti_node.blti(:extensions, platform: ext_platform) do |ext_node|
               ext_params.keys.sort.each do |key|
                 val = ext_params[key]
                 if val.is_a?(Hash)
-                  ext_node.lticm(:options, :name => key) do |type_node|
+                  ext_node.lticm(:options, name: key) do |type_node|
                     val.keys.sort.each do |p_key|
                       p_val = val[p_key]
                       type_node.lticm :property, p_val, "name" => p_key
@@ -200,8 +200,8 @@ module IMS::LTI::Services
           end
         end
 
-        blti_node.cartridge_bundle(:identifierref => @cartridge_bundle) if @cartridge_bundle
-        blti_node.cartridge_icon(:identifierref => @cartridge_icon) if @cartridge_icon
+        blti_node.cartridge_bundle(identifierref: @cartridge_bundle) if @cartridge_bundle
+        blti_node.cartridge_icon(identifierref: @cartridge_icon) if @cartridge_icon
       end
     end
 

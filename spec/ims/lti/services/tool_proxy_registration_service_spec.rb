@@ -8,7 +8,7 @@ module IMS::LTI::Services
     let(:reg_password) { "reg_password" }
     let(:registration_request) {
       IMS::LTI::Models::Messages::RegistrationRequest.new(
-        tc_profile_url: "/profile/url", reg_key: reg_key, reg_password: reg_password
+        tc_profile_url: "/profile/url", reg_key:, reg_password:
       )
     }
     let(:faraday) { double }
@@ -33,7 +33,7 @@ module IMS::LTI::Services
       it "maps the ToolConsumerProfile.services_offered to rest service profiles" do
         service_offered = []
         3.times { service_offered << IMS::LTI::Models::RestService.new }
-        tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered: service_offered)
+        tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered:)
         allow(subject).to receive(:tool_consumer_profile) { tcp }
 
         service_profiles = subject.service_profiles
@@ -49,7 +49,7 @@ module IMS::LTI::Services
           format: "application/vnd.ims.lti.v2.toolproxy+json",
           action: "POST"
         )
-        tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered: service_offered)
+        tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered:)
         allow(subject).to receive(:tool_consumer_profile) { tcp }
         allow(faraday).to receive(:post) { response }
       end
@@ -90,7 +90,7 @@ module IMS::LTI::Services
         allow(faraday).to receive(:post) do |&arg|
           begin
             headers = {}
-            request = double("request)", headers: headers).as_null_object
+            request = double("request)", headers:).as_null_object
             arg.call request
             expect(headers["VND-IMS-CONFIRM-URL"]).to be_nil
             response
@@ -126,7 +126,7 @@ module IMS::LTI::Services
             format: "application/vnd.ims.lti.v2.toolproxy+json",
             action: "POST"
           )
-          tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered: service_offered)
+          tcp = IMS::LTI::Models::ToolConsumerProfile.new(service_offered:)
           allow(subject).to receive(:tool_consumer_profile) { tcp }
           allow(faraday).to receive(:post) { response }
         end
@@ -148,7 +148,7 @@ module IMS::LTI::Services
           allow(faraday).to receive(:post) do |&arg|
             begin
               headers = {}
-              request = double("request)", headers: headers).as_null_object
+              request = double("request)", headers:).as_null_object
               arg.call request
               expect(headers["VND-IMS-CONFIRM-URL"]).to eq confirmation_url
               response
@@ -171,9 +171,9 @@ module IMS::LTI::Services
               faraday
             end
           end
-          response = double("response", status: 200, body: { tool_proxy_guid: tool_proxy_guid }.to_json)
+          response = double("response", status: 200, body: { tool_proxy_guid: }.to_json)
           allow(faraday).to receive(:post) { response }
-          tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid: tool_proxy_guid)
+          tool_proxy = IMS::LTI::Models::ToolProxy.new(id: "some/json-ld/id", tool_proxy_guid:)
           subject.register_tool_proxy(tool_proxy, confirmation_url, shared_secret)
         end
       end
